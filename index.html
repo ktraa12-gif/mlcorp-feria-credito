@@ -36,6 +36,27 @@
   }
   .radio-opt input { accent-color: var(--aqua); }
   .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
+
+  /* Tarjetas de motos */
+  .moto-card {
+    border-radius: .9rem; padding: 1rem; cursor: pointer;
+    transition: all .2s; border: 2px solid var(--border); background: var(--subtle);
+  }
+  .moto-card:hover { transform: translateY(-2px); }
+  .moto-card.selected { box-shadow: 0 0 0 3px rgba(0,229,209,.25); }
+  .moto-card.green { border-color: #00E5D1; }
+  .moto-card.green.selected { background: rgba(0,229,209,.10); }
+  .moto-card.red { border-color: #FF6060; }
+  .moto-card.red.selected { background: rgba(255,96,96,.10); }
+  .moto-card.blocked { border-color: #FF6060; opacity: .85; }
+  .badge-green { background: rgba(0,229,209,.15); color: #00E5D1; border: 1px solid rgba(0,229,209,.4); }
+  .badge-red { background: rgba(255,96,96,.15); color: #FF6060; border: 1px solid rgba(255,96,96,.4); }
+  .badge-blocked { background: rgba(255,150,0,.15); color: #FFA500; border: 1px solid rgba(255,150,0,.4); }
+  .price-tag {
+    display: inline-block; padding: .2rem .55rem; border-radius: .4rem;
+    font-size: .75rem; font-weight: 800; color: #C4161C; background: white;
+    border: 1px solid #C4161C;
+  }
 </style>
 </head>
 <body class="min-h-screen p-6">
@@ -45,7 +66,7 @@
     <div>
       <div class="text-xs font-bold tracking-widest brand-logo">ML CORP.</div>
       <h1 class="text-2xl font-bold mt-1">Feria de Crédito para Motocicletas</h1>
-      <p class="text-sm" style="color:var(--muted)">Ingresa tu cédula para conocer tu monto disponible y tu cuota mensual.</p>
+      <p class="text-sm" style="color:var(--muted)">Ingresa tu cédula para conocer tu monto disponible y qué motos puedes financiar.</p>
     </div>
     <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs">🌙 Noche</button>
   </div>
@@ -98,37 +119,28 @@
 
     <div class="flex gap-2">
       <button onclick="resetFlow()" class="btn-ghost">⬅ Volver</button>
-      <button id="btnContinuar" onclick="goToCatalog()" class="btn-aqua flex-1">Ver catálogo y continuar ➜</button>
+      <button id="btnContinuar" onclick="goToCatalog()" class="btn-aqua flex-1">Ver motos disponibles ➜</button>
     </div>
   </div>
 
   <!-- PASO 3 -->
   <div id="stepCatalog" class="card p-5 space-y-4 hidden">
-    <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Catálogo de motocicletas</h2>
-    <p class="text-xs" style="color:var(--muted)">Revisa el catálogo para elegir el modelo que te interesa.</p>
+    <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Motos disponibles para ti</h2>
+    <p class="text-xs" style="color:var(--muted)">
+      Según tu cuota disponible (<b>C$ <span id="cuotaRef"></span>/mes</b>), así quedan las opciones:
+    </p>
 
-    <div class="subtle-card p-2" style="height: 500px;">
-      <iframe src="catalogo.pdf" class="w-full h-full rounded-lg" style="border:none;"></iframe>
-    </div>
+    <div id="motosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-    <div>
-      <label class="label-base">¿Qué moto te interesa? (opcional)</label>
-      <select id="motoSelect" class="input-base mt-1">
-        <option value="">-- Selecciona un modelo --</option>
-        <option>WAY 150</option>
-        <option>RUSH 150</option>
-        <option>METRO 150</option>
-        <option>ASPEN 200</option>
-        <option>ASPEN 150</option>
-      </select>
-    </div>
+    <!-- Selector oculto con la moto seleccionada -->
+    <input type="hidden" id="motoSelect" value="" />
 
     <div>
       <label class="label-base">Motivo (opcional)</label>
       <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Transporte diario al trabajo" />
     </div>
 
-    <!-- INTERÉS EN LA CONSULTA -->
+    <!-- INTERÉS -->
     <div class="space-y-2">
       <label class="label-base">¿Estás interesado en la consulta?</label>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -165,6 +177,15 @@
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
 const MENSAJE_GH = 'Consulta con el Área de Gestión Humana.';
 
+// ================= CATÁLOGO =================
+const MOTOS = [
+  { id: 'way150',    nombre: 'WAY 150',   precio: 43949.16 },
+  { id: 'rush150',   nombre: 'RUSH 150',  precio: 54936.45 },
+  { id: 'metro150',  nombre: 'METRO 150', precio: 45780.38 },
+  { id: 'aspen200',  nombre: 'ASPEN 200', precio: 64092.53 },
+  { id: 'aspen150',  nombre: 'ASPEN 150', precio: 60430.10 }
+];
+
 // ================= TEMA =================
 function applyTheme(mode) {
   const html = document.documentElement;
@@ -178,6 +199,7 @@ function toggleTheme() { applyTheme(document.documentElement.classList.contains(
 
 // ================= ESTADO =================
 let empleadoActual = null;
+let motoSeleccionada = null;
 
 function show(id) {
   ['stepVerify','stepInfo','stepCatalog','stepDone'].forEach(s => {
@@ -242,7 +264,90 @@ async function buscarEmpleado() {
 // ================= CONTINUAR =================
 function goToCatalog() {
   if (empleadoActual?.esGerente || /gerente/i.test(empleadoActual?.cargo || '')) return;
+  renderMotos();
   show('stepCatalog');
+}
+
+// ================= RENDER DE MOTOS =================
+function renderMotos() {
+  const cuotaEmp = Number(empleadoActual.cuota) || 0;
+  document.getElementById('cuotaRef').textContent = cuotaEmp.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+  const grid = document.getElementById('motosGrid');
+  grid.innerHTML = '';
+
+  MOTOS.forEach(m => {
+    const cuotaMoto = m.precio / 18;
+    const diff = cuotaMoto - cuotaEmp; // positivo → falta; negativo → sobra
+    const primaNecesaria = diff > 0 ? diff * 18 : 0;
+    const primaMax20 = m.precio * 0.20;
+
+    let estado = 'green';
+    let detalleHTML = '';
+
+    if (cuotaEmp >= cuotaMoto) {
+      // Verde
+      estado = 'green';
+      detalleHTML = `
+        <div class="badge-green text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
+          ✓ Puedes financiar esta moto
+        </div>
+        <div class="text-[11px] mt-1" style="color:var(--muted)">
+          Cuota moto: C$ ${cuotaMoto.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})} /mes
+        </div>
+      `;
+    } else if (primaNecesaria <= primaMax20) {
+      // Rojo con prima
+      estado = 'red';
+      detalleHTML = `
+        <div class="badge-red text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
+          ⚠️ Requiere prima
+        </div>
+        <div class="text-[12px] mt-2 font-bold" style="color:#FF6060">
+          Prima requerida: C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}
+        </div>
+        <div class="text-[11px] mt-1" style="color:var(--muted)">
+          Cuota moto: C$ ${cuotaMoto.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})} /mes
+        </div>
+      `;
+    } else {
+      // Bloqueado → Gestión Humana
+      estado = 'blocked';
+      detalleHTML = `
+        <div class="badge-blocked text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
+          🚫 Consultar Gestión Humana
+        </div>
+        <div class="text-[11px] mt-2" style="color:#FFA500">
+          La prima requerida (C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})})
+          supera el 20% del valor de la moto. <b>${MENSAJE_GH}</b>
+        </div>
+      `;
+    }
+
+    const card = document.createElement('div');
+    card.className = `moto-card ${estado}`;
+    card.dataset.id = m.id;
+    card.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="font-bold text-sm">${m.nombre}</div>
+        <span class="price-tag">C$ ${m.precio.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
+      </div>
+      ${detalleHTML}
+    `;
+
+    if (estado !== 'blocked') {
+      card.onclick = () => {
+        document.querySelectorAll('.moto-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        motoSeleccionada = m;
+        document.getElementById('motoSelect').value = m.nombre;
+      };
+    } else {
+      card.style.cursor = 'not-allowed';
+    }
+
+    grid.appendChild(card);
+  });
 }
 
 // ================= RADIO VISUAL =================
@@ -256,7 +361,6 @@ document.addEventListener('change', e => {
 // ================= ENVIAR =================
 async function enviarSolicitud() {
   const msg = document.getElementById('formMsg');
-  const moto = document.getElementById('motoSelect').value;
   const motivo = document.getElementById('motivoInput').value.trim();
   const interesSeleccionado = document.querySelector('input[name="interes"]:checked');
 
@@ -265,8 +369,14 @@ async function enviarSolicitud() {
     return;
   }
 
-  const interes = interesSeleccionado.value; // "Sí" o "No"
+  const interes = interesSeleccionado.value;
   const autoriza = interes === 'Sí';
+
+  // Si dice Sí pero no eligió moto, pedimos que elija
+  if (interes === 'Sí' && !motoSeleccionada) {
+    msg.textContent = '⚠️ Selecciona la moto que te interesa';
+    return;
+  }
 
   msg.textContent = '⏳ Enviando...';
 
@@ -283,7 +393,7 @@ async function enviarSolicitud() {
         antiguedadAnios: empleadoActual.antiguedadAnios,
         indemTotal: empleadoActual.indemTotal,
         cuota: empleadoActual.cuota,
-        moto,
+        moto: motoSeleccionada ? motoSeleccionada.nombre : '',
         motivo,
         interes,
         autoriza
@@ -301,6 +411,7 @@ async function enviarSolicitud() {
 // ================= RESET =================
 function resetFlow() {
   empleadoActual = null;
+  motoSeleccionada = null;
   document.getElementById('cedulaInput').value = '';
   document.getElementById('motoSelect').value = '';
   document.getElementById('motivoInput').value = '';
