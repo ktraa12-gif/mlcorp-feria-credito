@@ -52,7 +52,7 @@
     <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
   </div>
 
-  <!-- PASO 2: RESULTADO -->
+  <!-- PASO 2: INFO -->
   <div id="stepInfo" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">2. Datos encontrados</h2>
 
@@ -62,7 +62,6 @@
       <div><b>Cargo:</b> <span id="infoCargo"></span></div>
       <div><b>Fecha ingreso:</b> <span id="infoIngreso"></span></div>
       <div><b>Antigüedad:</b> <span id="infoAntiguedad"></span> años</div>
-      <div><b>Salario mensual:</b> C$ <span id="infoSalario"></span></div>
     </div>
 
     <div class="subtle-card p-4 space-y-3">
@@ -170,10 +169,7 @@ function calcularBeneficios(emp) {
   const anios = Number(emp.antiguedadAnios) || 0;
   const esGerente = !!emp.esGerente || /gerente/i.test(String(emp.cargo || ''));
 
-  // Indemnización total = salario × años trabajados
   const indemTotal = salario * anios;
-
-  // Cuota mensual = indemnización total ÷ 18
   const cuota = indemTotal / 18;
 
   return { indemTotal, cuota, esGerente };
@@ -204,12 +200,12 @@ async function buscarEmpleado() {
     }
 
     empleadoActual = data.empleado;
+
     document.getElementById('infoNombre').textContent = empleadoActual.nombre;
     document.getElementById('infoCedula').textContent = empleadoActual.cedula;
     document.getElementById('infoCargo').textContent = empleadoActual.cargo;
     document.getElementById('infoIngreso').textContent = empleadoActual.fechaIngreso;
     document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios;
-    document.getElementById('infoSalario').textContent = Number(empleadoActual.salario).toLocaleString('es-NI');
 
     calculos = calcularBeneficios(empleadoActual);
 
