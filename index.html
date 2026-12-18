@@ -115,13 +115,11 @@
       <label class="label-base">¿Qué moto te interesa? (opcional)</label>
       <select id="motoSelect" class="input-base mt-1">
         <option value="">-- Selecciona un modelo --</option>
-        <option>WAY 150 (Trail - Doble propósito)</option>
-        <option>RUSH 150 (Street - Naked)</option>
-        <option>ASPEN 200 (Enduro - Doble propósito)</option>
-        <option>MTX 150 (Urbana)</option>
-        <option>MTX 200 (Doble propósito)</option>
-        <option>MTX 250 (Deportiva)</option>
-        <option>Otro modelo del catálogo</option>
+        <option>WAY 150</option>
+        <option>RUSH 150</option>
+        <option>METRO 150</option>
+        <option>ASPEN 200</option>
+        <option>ASPEN 150</option>
       </select>
     </div>
 
@@ -268,7 +266,7 @@ async function enviarSolicitud() {
   }
 
   const interes = interesSeleccionado.value; // "Sí" o "No"
-  const autoriza = interes === 'Sí'; // solo si dice SÍ autoriza descuento
+  const autoriza = interes === 'Sí';
 
   msg.textContent = '⏳ Enviando...';
 
