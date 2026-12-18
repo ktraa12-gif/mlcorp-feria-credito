@@ -11,7 +11,6 @@
     --text:#F4F6F8; --muted:#8B95A2; --aqua:#00E5D1; --aqua-on:#0A0C0E;
     --brand-color:#FFFFFF;
 
-    /* Estados (modo noche) */
     --green-border:#00E5D1;
     --green-bg: rgba(0,229,209,.10);
     --green-bg-selected: rgba(0,229,209,.18);
@@ -37,7 +36,6 @@
     --text:#1E242B; --muted:#55606E; --aqua:#008B7E; --aqua-on:#F6F5F1;
     --brand-color:#000000;
 
-    /* Estados (modo día — verde/rojo oscuros para contraste) */
     --green-border:#00695C;
     --green-bg: rgba(0,105,92,.08);
     --green-bg-selected: rgba(0,105,92,.16);
@@ -82,20 +80,16 @@
   .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
   html.light .radio-opt.active { background: rgba(0,139,126,.10); }
 
-  /* Tarjetas de motos */
   .moto-card {
     border-radius: .9rem; padding: 1rem; cursor: pointer;
     transition: all .2s; border: 2px solid var(--border); background: var(--subtle);
   }
   .moto-card:hover { transform: translateY(-2px); }
   .moto-card.selected { box-shadow: 0 0 0 3px rgba(0,229,209,.25); }
-
-  .moto-card.green   { border-color: var(--green-border); background: var(--green-bg); }
-  .moto-card.green.selected   { background: var(--green-bg-selected); }
-
-  .moto-card.red     { border-color: var(--red-border); background: var(--red-bg); }
-  .moto-card.red.selected     { background: var(--red-bg-selected); }
-
+  .moto-card.green { border-color: var(--green-border); background: var(--green-bg); }
+  .moto-card.green.selected { background: var(--green-bg-selected); }
+  .moto-card.red { border-color: var(--red-border); background: var(--red-bg); }
+  .moto-card.red.selected { background: var(--red-bg-selected); }
   .moto-card.blocked { border-color: var(--blocked-border); opacity: .90; }
 
   .badge-green   { background: var(--green-badge-bg); color: var(--green-text); border: 1px solid var(--green-badge-border); }
@@ -258,6 +252,8 @@ function toggleTheme() { applyTheme(document.documentElement.classList.contains(
 // ================= ESTADO =================
 let empleadoActual = null;
 let motoSeleccionada = null;
+let primaSeleccionada = 0;
+let estadoSeleccionado = '';
 
 function show(id) {
   ['stepVerify','stepInfo','stepCatalog','stepDone'].forEach(s => {
@@ -395,6 +391,8 @@ function renderMotos() {
         document.querySelectorAll('.moto-card').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
         motoSeleccionada = m;
+        primaSeleccionada = primaNecesaria;
+        estadoSeleccionado = estado;
         document.getElementById('motoSelect').value = m.nombre;
       };
     } else {
@@ -448,6 +446,10 @@ async function enviarSolicitud() {
         indemTotal: empleadoActual.indemTotal,
         cuota: empleadoActual.cuota,
         moto: motoSeleccionada ? motoSeleccionada.nombre : '',
+        precioMoto: motoSeleccionada ? motoSeleccionada.precio : 0,
+        cuotaMoto: motoSeleccionada ? Math.round((motoSeleccionada.precio / 18) * 100) / 100 : 0,
+        primaRequerida: primaSeleccionada,
+        estado: estadoSeleccionado,
         motivo,
         interes,
         autoriza
@@ -466,6 +468,8 @@ async function enviarSolicitud() {
 function resetFlow() {
   empleadoActual = null;
   motoSeleccionada = null;
+  primaSeleccionada = 0;
+  estadoSeleccionado = '';
   document.getElementById('cedulaInput').value = '';
   document.getElementById('motoSelect').value = '';
   document.getElementById('motivoInput').value = '';
