@@ -37,7 +37,6 @@
   .radio-opt input { accent-color: var(--aqua); }
   .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
 
-  /* Tarjetas de motos */
   .moto-card {
     border-radius: .9rem; padding: 1rem; cursor: pointer;
     transition: all .2s; border: 2px solid var(--border); background: var(--subtle);
@@ -132,15 +131,25 @@
 
     <div id="motosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-    <!-- Selector oculto con la moto seleccionada -->
     <input type="hidden" id="motoSelect" value="" />
+
+    <!-- Catálogo PDF embebido -->
+    <div class="space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Catálogo completo MTX</div>
+      <div class="subtle-card p-2" style="height: 520px;">
+        <iframe src="catalogo.pdf" class="w-full h-full rounded-lg" style="border:none;"></iframe>
+      </div>
+      <a href="catalogo.pdf" target="_blank"
+         class="inline-block text-xs font-semibold" style="color:var(--aqua)">
+        📄 Abrir catálogo en nueva pestaña
+      </a>
+    </div>
 
     <div>
       <label class="label-base">Motivo (opcional)</label>
       <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Transporte diario al trabajo" />
     </div>
 
-    <!-- INTERÉS -->
     <div class="space-y-2">
       <label class="label-base">¿Estás interesado en la consulta?</label>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -177,7 +186,7 @@
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
 const MENSAJE_GH = 'Consulta con el Área de Gestión Humana.';
 
-// ================= CATÁLOGO =================
+// ================= CATÁLOGO DE MOTOS =================
 const MOTOS = [
   { id: 'way150',    nombre: 'WAY 150',   precio: 43949.16 },
   { id: 'rush150',   nombre: 'RUSH 150',  precio: 54936.45 },
@@ -278,7 +287,7 @@ function renderMotos() {
 
   MOTOS.forEach(m => {
     const cuotaMoto = m.precio / 18;
-    const diff = cuotaMoto - cuotaEmp; // positivo → falta; negativo → sobra
+    const diff = cuotaMoto - cuotaEmp;
     const primaNecesaria = diff > 0 ? diff * 18 : 0;
     const primaMax20 = m.precio * 0.20;
 
@@ -286,7 +295,6 @@ function renderMotos() {
     let detalleHTML = '';
 
     if (cuotaEmp >= cuotaMoto) {
-      // Verde
       estado = 'green';
       detalleHTML = `
         <div class="badge-green text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
@@ -297,7 +305,6 @@ function renderMotos() {
         </div>
       `;
     } else if (primaNecesaria <= primaMax20) {
-      // Rojo con prima
       estado = 'red';
       detalleHTML = `
         <div class="badge-red text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
@@ -311,7 +318,6 @@ function renderMotos() {
         </div>
       `;
     } else {
-      // Bloqueado → Gestión Humana
       estado = 'blocked';
       detalleHTML = `
         <div class="badge-blocked text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
@@ -372,7 +378,6 @@ async function enviarSolicitud() {
   const interes = interesSeleccionado.value;
   const autoriza = interes === 'Sí';
 
-  // Si dice Sí pero no eligió moto, pedimos que elija
   if (interes === 'Sí' && !motoSeleccionada) {
     msg.textContent = '⚠️ Selecciona la moto que te interesa';
     return;
