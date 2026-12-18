@@ -10,7 +10,6 @@
     --bg:#0A0C0E; --card:#111418; --subtle:#171B20; --border:#22272E;
     --text:#F4F6F8; --muted:#8B95A2; --aqua:#00E5D1; --aqua-on:#0A0C0E;
     --brand-color:#FFFFFF;
-    --select-ring: rgba(0,229,209,.28);
 
     --green-border:#00E5D1;
     --green-bg: rgba(0,229,209,.10);
@@ -36,7 +35,6 @@
     --bg:#ECEAE4; --card:#F6F5F1; --subtle:#E3E0D8; --border:#D5D1C7;
     --text:#1E242B; --muted:#55606E; --aqua:#008B7E; --aqua-on:#F6F5F1;
     --brand-color:#000000;
-    --select-ring: rgba(0,139,126,.28);
 
     --green-border:#00695C;
     --green-bg: rgba(0,105,92,.08);
@@ -62,28 +60,16 @@
   .brand-logo { color: var(--brand-color); transition: color .25s; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:1rem; }
   .subtle-card { background:var(--subtle); border:1px solid var(--border); border-radius:.75rem; }
-  .input-base {
-    width:100%; padding:.65rem .85rem; border-radius:.75rem;
-    background:var(--subtle); border:1px solid var(--border); color:var(--text); font-size:.9rem; outline:none;
-  }
-  .input-base:focus { border-color:var(--aqua); box-shadow:0 0 0 2px var(--select-ring); }
-  .label-base { display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
-  .btn-aqua {
-    background:var(--aqua); color:var(--aqua-on); font-weight:700;
-    padding:.65rem 1.25rem; border-radius:.75rem; transition:opacity .2s, transform .1s;
-  }
-  .btn-aqua:hover:not(:disabled) { opacity:.92; }
-  .btn-ghost {
-    background:var(--subtle); border:1px solid var(--border); color:var(--text);
-    padding:.65rem 1.25rem; border-radius:.75rem; font-weight:600; transition:border-color .2s;
-  }
-  .btn-ghost:hover:not(:disabled) { border-color:var(--aqua); }
-  button:disabled { opacity:.55; cursor:not-allowed; }
+  .input-base { width:100%; padding:.65rem .85rem; border-radius:.75rem;
+    background:var(--subtle); border:1px solid var(--border); color:var(--text); font-size:.9rem; outline:none; }
+  .input-base:focus { border-color:var(--aqua); }
+  .label-base { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
+  .btn-aqua { background:var(--aqua); color:var(--aqua-on); font-weight:700; padding:.65rem 1.25rem; border-radius:.75rem; }
+  .btn-ghost { background:var(--subtle); border:1px solid var(--border); color:var(--text); padding:.65rem 1.25rem; border-radius:.75rem; font-weight:600; }
+  .btn-ghost:hover { border-color:var(--aqua); }
   .hidden { display:none !important; }
-  .pill-danger {
-    display:inline-block; background: var(--red-badge-bg); border:1px solid var(--red-badge-border);
-    color: var(--red-text); padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700;
-  }
+  .pill-danger { background: rgba(255,80,80,.12); border:1px solid rgba(255,80,80,.35); color:#FF6060; padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
+  html.light .pill-danger { color:#B71C1C; border-color: rgba(183,28,28,.45); }
 
   .radio-opt {
     display:flex; align-items:center; gap:.5rem; padding:.65rem .85rem;
@@ -91,54 +77,54 @@
     cursor:pointer; font-size:.875rem; transition:.2s;
   }
   .radio-opt input { accent-color: var(--aqua); }
-  .radio-opt.active { border-color: var(--aqua); background: var(--green-bg); }
+  .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
+  html.light .radio-opt.active { background: rgba(0,139,126,.10); }
 
   .moto-card {
-    border-radius: .9rem; padding: 1rem; cursor: pointer; outline: none;
+    border-radius: .9rem; padding: 1rem; cursor: pointer;
     transition: all .2s; border: 2px solid var(--border); background: var(--subtle);
   }
-  .moto-card:hover:not(.blocked) { transform: translateY(-2px); }
-  .moto-card:focus-visible { box-shadow: 0 0 0 3px var(--select-ring); }
-  .moto-card.selected { box-shadow: 0 0 0 3px var(--select-ring); }
+  .moto-card:hover { transform: translateY(-2px); }
+  .moto-card.selected { box-shadow: 0 0 0 3px rgba(0,229,209,.25); }
   .moto-card.green { border-color: var(--green-border); background: var(--green-bg); }
   .moto-card.green.selected { background: var(--green-bg-selected); }
   .moto-card.red { border-color: var(--red-border); background: var(--red-bg); }
   .moto-card.red.selected { background: var(--red-bg-selected); }
-  .moto-card.blocked { border-color: var(--blocked-border); opacity: .90; cursor: not-allowed; }
+  .moto-card.blocked { border-color: var(--blocked-border); opacity: .90; }
 
   .badge-green   { background: var(--green-badge-bg); color: var(--green-text); border: 1px solid var(--green-badge-border); }
   .badge-red     { background: var(--red-badge-bg);   color: var(--red-text);   border: 1px solid var(--red-badge-border); }
   .badge-blocked { background: var(--blocked-badge-bg); color: var(--blocked-text); border: 1px solid var(--blocked-badge-border); }
 
   .price-tag {
-    display: inline-block; padding: .2rem .55rem; border-radius: .4rem; white-space:nowrap;
-    font-size: .75rem; font-weight: 800; color: #C4161C; background: #FFFFFF;
+    display: inline-block; padding: .2rem .55rem; border-radius: .4rem;
+    font-size: .75rem; font-weight: 800; color: #C4161C; background: white;
     border: 1px solid #C4161C;
   }
 </style>
 </head>
-<body class="min-h-screen p-4 sm:p-6">
+<body class="min-h-screen p-6">
 <div class="max-w-2xl mx-auto space-y-6">
 
   <div class="flex items-start justify-between gap-3">
     <div>
       <div class="text-xs font-bold tracking-widest brand-logo">ML CORP.</div>
       <h1 class="text-2xl font-bold mt-1">Feria de Crédito para Motocicletas</h1>
-      <p class="text-sm" style="color:var(--muted)">Ingresa tu cédula para conocer tu crédito disponible y qué motos puedes financiar.</p>
+      <p class="text-sm" style="color:var(--muted)">Ingresa tu cédula para conocer tu monto disponible y qué motos puedes financiar.</p>
     </div>
-    <button type="button" id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs shrink-0">🌙 Noche</button>
+    <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs">🌙 Noche</button>
   </div>
 
   <!-- PASO 1 -->
   <div id="stepVerify" class="card p-5 space-y-4">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">1. Ingresa tu cédula</h2>
     <div>
-      <label for="cedulaInput" class="label-base">Número de cédula</label>
+      <label class="label-base">Número de cédula</label>
       <input id="cedulaInput" class="input-base mt-1" placeholder="Ej. 001-031095-1002M" autocomplete="off" />
       <p class="text-xs mt-1" style="color:var(--muted)">Puedes escribirla con o sin guiones y en mayúsculas o minúsculas.</p>
     </div>
-    <button type="button" id="btnBuscar" onclick="buscarEmpleado()" class="btn-aqua w-full">🔍 Verificar mi cédula</button>
-    <div id="verifyMsg" class="text-sm font-semibold mt-1" aria-live="polite"></div>
+    <button onclick="buscarEmpleado()" class="btn-aqua w-full">🔍 Verificar mi cédula</button>
+    <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
   </div>
 
   <!-- PASO 2 -->
@@ -150,34 +136,34 @@
       <div><b>Cédula:</b> <span id="infoCedula"></span></div>
       <div><b>Cargo:</b> <span id="infoCargo"></span></div>
       <div><b>Fecha ingreso:</b> <span id="infoIngreso"></span></div>
-      <div><b>Antigüedad:</b> <span id="infoAntiguedad"></span></div>
+      <div><b>Antigüedad:</b> <span id="infoAntiguedad"></span> años</div>
     </div>
 
     <div class="subtle-card p-4 space-y-3">
-      <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Resumen de financiamiento</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+      <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Tu monto disponible</div>
+      <div class="grid grid-cols-2 gap-3 text-sm">
         <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase font-semibold" style="color:var(--muted)">Crédito disponible</div>
-          <div class="text-lg font-bold">C$ <span id="calcCredito">0.00</span></div>
+          <div class="text-[11px] uppercase" style="color:var(--muted)">Indemnización total</div>
+          <div class="text-lg font-bold">C$ <span id="calcIndem">0.00</span></div>
         </div>
         <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase font-semibold" style="color:var(--aqua)">Cuota mensual (÷18)</div>
+          <div class="text-[11px] uppercase" style="color:var(--aqua)">Cuota mensual (÷18)</div>
           <div class="text-lg font-bold" style="color:var(--aqua)">C$ <span id="calcCuota">0.00</span></div>
         </div>
       </div>
       <div class="text-xs" style="color:var(--muted)">
-        Plazo máximo de financiamiento: 18 meses.
+        La cuota mensual es el resultado de dividir tu indemnización total entre 18 meses.
       </div>
     </div>
 
-    <div id="bloqueoGerente" class="hidden subtle-card p-4 space-y-2" style="border-color:var(--red-border)">
+    <div id="bloqueoGerente" class="hidden subtle-card p-4 space-y-2" style="border-color:#FF6060">
       <div class="pill-danger">No aplica para gerentes</div>
       <p class="text-sm">Este beneficio no está disponible para puestos de gerencia. Contacta al Área de Gestión Humana.</p>
     </div>
 
     <div class="flex gap-2">
-      <button type="button" onclick="resetFlow()" class="btn-ghost">⬅ Volver</button>
-      <button type="button" id="btnContinuar" onclick="goToCatalog()" class="btn-aqua flex-1">Ver motos disponibles ➜</button>
+      <button onclick="resetFlow()" class="btn-ghost">⬅ Volver</button>
+      <button id="btnContinuar" onclick="goToCatalog()" class="btn-aqua flex-1">Ver motos disponibles ➜</button>
     </div>
   </div>
 
@@ -185,31 +171,30 @@
   <div id="stepCatalog" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Motos disponibles para ti</h2>
     <p class="text-xs" style="color:var(--muted)">
-      Según tu cuota disponible (<b>C$ <span id="cuotaRef">0.00</span>/mes</b>) y tu crédito disponible (<b>C$ <span id="creditoRef">0.00</span></b>), así quedan las opciones:
+      Según tu cuota disponible (<b>C$ <span id="cuotaRef"></span>/mes</b>), así quedan las opciones:
     </p>
 
-    <div id="motosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Modelos de motocicletas"></div>
+    <div id="motosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+    <input type="hidden" id="motoSelect" value="" />
 
     <div class="space-y-2">
       <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Catálogo completo MTX</div>
-      <div class="subtle-card p-2 h-[360px] sm:h-[520px]">
-        <iframe src="catalogo.pdf" title="Catálogo completo MTX" class="w-full h-full rounded-lg" style="border:none;"></iframe>
+      <div class="subtle-card p-2" style="height: 520px;">
+        <iframe src="catalogo.pdf" class="w-full h-full rounded-lg" style="border:none;"></iframe>
       </div>
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <a href="catalogo.pdf" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold" style="color:var(--aqua)">
-          📄 Abrir catálogo en nueva pestaña
-        </a>
-        <span class="text-[11px]" style="color:var(--muted)">Si no se visualiza en tu celular, ábrelo en una nueva pestaña.</span>
-      </div>
+      <a href="catalogo.pdf" target="_blank" class="inline-block text-xs font-semibold" style="color:var(--aqua)">
+        📄 Abrir catálogo en nueva pestaña
+      </a>
     </div>
 
     <div>
-      <label for="motivoInput" class="label-base">Motivo (opcional)</label>
+      <label class="label-base">Motivo (opcional)</label>
       <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Transporte diario al trabajo" />
     </div>
 
     <div class="space-y-2">
-      <span class="label-base">¿Estás interesado en la consulta?</span>
+      <label class="label-base">¿Estás interesado en la consulta?</label>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <label class="radio-opt" id="optInteresSi">
           <input type="radio" name="interes" value="Sí" />
@@ -223,19 +208,18 @@
     </div>
 
     <div class="flex gap-2">
-      <button type="button" onclick="volverAInfo()" class="btn-ghost">⬅ Volver</button>
-      <button type="button" id="btnEnviar" onclick="enviarSolicitud()" class="btn-aqua flex-1">📤 Enviar respuesta</button>
+      <button onclick="resetFlow()" class="btn-ghost">⬅ Cancelar</button>
+      <button onclick="enviarSolicitud()" class="btn-aqua flex-1">📤 Enviar respuesta</button>
     </div>
-    <div id="formMsg" class="text-xs font-semibold" aria-live="polite"></div>
+    <div id="formMsg" class="text-xs font-semibold" style="color:var(--aqua)"></div>
   </div>
 
   <!-- PASO 4 -->
-  <div id="stepDone" class="card p-6 space-y-4 hidden text-center">
+  <div id="stepDone" class="card p-6 space-y-3 hidden text-center">
     <div class="text-4xl">✅</div>
     <h2 class="text-lg font-bold">¡Respuesta registrada!</h2>
     <p class="text-sm" style="color:var(--muted)">Gracias por tu tiempo. Un asesor te contactará si estás interesado.</p>
-    <div id="doneSummary" class="subtle-card p-4 text-left text-sm space-y-1"></div>
-    <button type="button" onclick="resetFlow()" class="btn-ghost">Hacer otra consulta</button>
+    <button onclick="resetFlow()" class="btn-ghost">Hacer otra consulta</button>
   </div>
 
 </div>
@@ -244,461 +228,138 @@
 // ================= CONFIG =================
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
 const MENSAJE_GH = 'Consulta con el Área de Gestión Humana.';
-const PLAZO_MESES = 18;
-const PORCENTAJE_PRIMA_MAX = 0.20;
-const REQUEST_TIMEOUT_MS = 15000;
-
-// Política para antigüedad menor a 1 año (Ley 185, Art. 45):
-// - 'proporcional': días trabajados / 360 * 30 días de salario (recomendado para cálculo acumulado)
-// - 'minimo_1_mes': piso legal de 1 mes al superar 30 días de período de prueba (0 si <= 30 días)
-// - 'ninguna': C$ 0.00 si no cumple 1 año completo
-const POLITICA_MENOR_ANIO = 'proporcional';
-
-// Fecha de corte fija opcional (ej. '2026-12-18'). Déjalo en null para usar la fecha actual en Nicaragua.
-const FECHA_CORTE_FIJA = null;
 
 // ================= CATÁLOGO =================
 const MOTOS = [
-  { id: 'way150',   nombre: 'WAY 150',   precio: 43949.16 },
-  { id: 'rush150',  nombre: 'RUSH 150',  precio: 54936.45 },
-  { id: 'metro150', nombre: 'METRO 150', precio: 45780.38 },
-  { id: 'aspen200', nombre: 'ASPEN 200', precio: 64092.53 },
-  { id: 'aspen150', nombre: 'ASPEN 150', precio: 60430.10 }
+  { id: 'way150',    nombre: 'WAY 150',   precio: 43949.16 },
+  { id: 'rush150',   nombre: 'RUSH 150',  precio: 54936.45 },
+  { id: 'metro150',  nombre: 'METRO 150', precio: 45780.38 },
+  { id: 'aspen200',  nombre: 'ASPEN 200', precio: 64092.53 },
+  { id: 'aspen150',  nombre: 'ASPEN 150', precio: 60430.10 }
 ];
 
-// ================= ESTADO =================
-let empleadoActual = null;
-let creditoActual = 0;
-let cuotaActual = 0;
-let antiguedadActual = null;
-let motoSeleccionada = null;
-let primaSeleccionada = 0;
-let cuotaConPrimaSeleccionada = 0;
-let estadoSeleccionado = '';
-let buscando = false;
-let enviando = false;
-
-// ================= UTILIDADES =================
-const round2 = n => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
-
-const fmtMoney = n => round2(n).toLocaleString('es-NI', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
-
-function escapeHTML(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
-    .replace(/'/g, ''');
-}
-
-function setMsg(elId, text, tipo = 'info') {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  el.textContent = text;
-  if (!text) {
-    el.style.color = '';
-    return;
-  }
-  if (tipo === 'error') el.style.color = 'var(--red-text)';
-  else if (tipo === 'warn') el.style.color = 'var(--blocked-text)';
-  else el.style.color = 'var(--aqua)';
-}
-
-function parseNumeroSeguro(val) {
-  if (typeof val === 'number') return Number.isFinite(val) ? val : NaN;
-  if (val === null || val === undefined) return NaN;
-  let s = String(val).trim().replace(/C\$|\s/gi, '');
-  if (!s) return NaN;
-
-  if (s.includes(',') && s.includes('.')) {
-    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
-      s = s.replace(/\./g, '').replace(',', '.'); // Formato 15.000,50
-    } else {
-      s = s.replace(/,/g, ''); // Formato 15,000.50
-    }
-  } else if (s.includes(',')) {
-    if (/^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, ''); // 15,000
-    else s = s.replace(',', '.'); // 15000,50
-  } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
-    s = s.replace(/\./g, ''); // 15.000
-  }
-
-  const num = Number(s);
-  return Number.isFinite(num) ? num : NaN;
-}
-
-// ================= FECHAS Y CÁLCULO LABORAL (BASE 30/360) =================
-const MESES_ES = {
-  ene:1, enero:1, feb:2, febrero:2, mar:3, marzo:3, abr:4, abril:4,
-  may:5, mayo:5, jun:6, junio:6, jul:7, julio:7, ago:8, agosto:8,
-  sep:9, sept:9, septiembre:9, set:9, oct:10, octubre:10,
-  nov:11, noviembre:11, dic:12, diciembre:12
-};
-
-function esFechaValida(y, m, d) {
-  if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1950 || y > 2100) return false;
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
-}
-
-function parseFecha(raw) {
-  if (!raw) return null;
-  if (raw instanceof Date && !isNaN(raw)) {
-    return { y: raw.getFullYear(), m: raw.getMonth() + 1, d: raw.getDate() };
-  }
-  const s = String(raw).trim();
-
-  // ISO: YYYY-MM-DD o YYYY-MM-DDTHH:mm:ss...
-  let match = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (match) {
-    const y = +match[1], m = +match[2], d = +match[3];
-    if (esFechaValida(y, m, d)) return { y, m, d };
-  }
-
-  // DD/MM/YYYY o DD-MM-YYYY (prioridad formato Nicaragua DD/MM/YYYY)
-  match = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if (match) {
-    let a = +match[1], b = +match[2], y = +match[3];
-    let d = a, m = b;
-    if (b > 12 && a <= 12) { d = b; m = a; } // Respaldo MM/DD/YYYY
-    if (esFechaValida(y, m, d)) return { y, m, d };
-  }
-
-  // Texto en español: "15 mar 2022" o "15 de marzo de 2022"
-  match = s.toLowerCase().match(/^(\d{1,2})\s+(?:de\s+)?([a-záéíóú]+)\.?\s+(?:de\s+)?(\d{4})$/);
-  if (match && MESES_ES[match[2]]) {
-    const d = +match[1], m = MESES_ES[match[2]], y = +match[3];
-    if (esFechaValida(y, m, d)) return { y, m, d };
-  }
-
-  return null;
-}
-
-function obtenerFechaCorte() {
-  if (FECHA_CORTE_FIJA) {
-    const fija = parseFecha(FECHA_CORTE_FIJA);
-    if (fija) return fija;
-  }
-  try {
-    const iso = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Managua',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).format(new Date());
-    const f = parseFecha(iso);
-    if (f) return f;
-  } catch {}
-  const now = new Date();
-  return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
-}
-
-function esUltimoDiaDelMes(y, m, d) {
-  return d === new Date(Date.UTC(y, m, 0)).getUTCDate();
-}
-
-function formatearFechaDMY(f) {
-  if (!f) return '';
-  return `${String(f.d).padStart(2, '0')}/${String(f.m).padStart(2, '0')}/${f.y}`;
-}
-
-function calcularAntiguedad360(fInicio, fCorte) {
-  const num1 = fInicio.y * 10000 + fInicio.m * 100 + fInicio.d;
-  const num2 = fCorte.y * 10000 + fCorte.m * 100 + fCorte.d;
-  if (num1 > num2) {
-    return { anios: 0, meses: 0, dias: 0, dias360: 0, aniosDecimales: 0 };
-  }
-
-  let dd1 = Math.min(fInicio.d, 30);
-  let dd2 = Math.min(fCorte.d, 30);
-
-  // Ajuste de mes completo si cierra exactamente en último día del mes (ej. feb 28/29 o día 30/31)
-  let dias360 = (fCorte.y - fInicio.y) * 360 + (fCorte.m - fInicio.m) * 30 + (dd2 - dd1);
-  if (fInicio.d === 1 && esUltimoDiaDelMes(fCorte.y, fCorte.m, fCorte.d)) {
-    dias360 = (fCorte.y - fInicio.y) * 360 + (fCorte.m - fInicio.m) * 30 + 30;
-  } else if (esUltimoDiaDelMes(fInicio.y, fInicio.m, fInicio.d) && esUltimoDiaDelMes(fCorte.y, fCorte.m, fCorte.d)) {
-    dias360 = (fCorte.y - fInicio.y) * 360 + (fCorte.m - fInicio.m) * 30;
-  }
-
-  if (dias360 < 0) dias360 = 0;
-
-  const anios = Math.floor(dias360 / 360);
-  const rem = dias360 % 360;
-  const meses = Math.floor(rem / 30);
-  const dias = rem % 30;
-  return { anios, meses, dias, dias360, aniosDecimales: dias360 / 360 };
-}
-
-function formatearAntiguedad(ant, respaldoAnios = 0) {
-  if (!ant) {
-    const val = round2(respaldoAnios);
-    return `${val} ${val === 1 ? 'año' : 'años'}`;
-  }
-  const partes = [];
-  if (ant.anios > 0) partes.push(`${ant.anios} ${ant.anios === 1 ? 'año' : 'años'}`);
-  if (ant.meses > 0) partes.push(`${ant.meses} ${ant.meses === 1 ? 'mes' : 'meses'}`);
-  if (ant.dias > 0 || partes.length === 0) partes.push(`${ant.dias} ${ant.dias === 1 ? 'día' : 'días'}`);
-  return `${partes.join(', ')} (${ant.aniosDecimales.toFixed(2)} ${round2(ant.aniosDecimales) === 1 ? 'año' : 'años'})`;
-}
-
-// Escala Art. 45 Código del Trabajo (Ley 185):
-// - Años 1 a 3: 30 días de salario por año (proporcional)
-// - Años 4 a 6: 20 días de salario por año adicional (proporcional)
-// - Tope máximo: 150 días (5 meses de salario)
-function calcularCreditoDesdeAntiguedad(salarioMensual, ant) {
-  if (!Number.isFinite(salarioMensual) || salarioMensual <= 0 || !ant || ant.dias360 <= 0) {
-    return 0;
-  }
-
-  const aniosExactos = ant.dias360 / 360;
-  let diasPagar = 0;
-
-  if (aniosExactos < 1) {
-    if (POLITICA_MENOR_ANIO === 'ninguna') return 0;
-    if (POLITICA_MENOR_ANIO === 'minimo_1_mes') {
-      return ant.dias360 > 30 ? round2(salarioMensual) : 0;
-    }
-    diasPagar = aniosExactos * 30;
-  } else if (aniosExactos <= 3) {
-    diasPagar = aniosExactos * 30;
-  } else {
-    diasPagar = 90 + (aniosExactos - 3) * 20;
-  }
-
-  diasPagar = Math.min(diasPagar, 150); // Tope 5 meses (150 días)
-  return round2(salarioMensual * (diasPagar / 30));
-}
-
-function esCargoGerencia(emp) {
-  if (!emp) return false;
-  if (emp.esGerente === true) return true;
-  const cargo = String(emp.cargo || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  // Excluir puestos de apoyo administrativo para evitar falsos positivos
-  if (/\b(asistente|auxiliar|secretari[ao]|recepcionista|conductor|chofer)\b/.test(cargo)) {
-    return false;
-  }
-  return /\b(gerente|gerencia|subgerente|director|directora|ceo|presidente|vicepresidente)\b/.test(cargo);
-}
-
 // ================= TEMA =================
-function getSavedTheme() {
-  try { return localStorage.getItem('mlcorp_theme') || 'dark'; } catch { return 'dark'; }
-}
-function saveTheme(mode) {
-  try { localStorage.setItem('mlcorp_theme', mode); } catch {}
-}
 function applyTheme(mode) {
   const html = document.documentElement;
   const btn = document.getElementById('themeBtn');
   if (mode === 'light') { html.classList.add('light'); btn.textContent = '☀️ Día'; }
   else { html.classList.remove('light'); btn.textContent = '🌙 Noche'; }
-  saveTheme(mode);
+  localStorage.setItem('mlcorp_theme', mode);
 }
-function toggleTheme() {
-  applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
-}
-applyTheme(getSavedTheme());
+function toggleTheme() { applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light'); }
+(function initTheme(){ applyTheme(localStorage.getItem('mlcorp_theme') || 'dark'); })();
 
-// ================= NAVEGACIÓN =================
+// ================= ESTADO =================
+let empleadoActual = null;
+let motoSeleccionada = null;
+let primaSeleccionada = 0;
+let estadoSeleccionado = '';
+
 function show(id) {
-  ['stepVerify', 'stepInfo', 'stepCatalog', 'stepDone'].forEach(s => {
+  ['stepVerify','stepInfo','stepCatalog','stepDone'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
 }
 
-function volverAInfo() {
-  setMsg('formMsg', '');
-  show('stepInfo');
-}
+// ================= BUSCAR =================
+async function buscarEmpleado() {
+  const cedula = document.getElementById('cedulaInput').value.trim();
+  const msg = document.getElementById('verifyMsg');
 
-// ================= API CON TIMEOUT =================
-async function apiPost(payload) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+  if (!cedula) { msg.textContent = '⚠️ Escribe tu número de cédula'; msg.style.color = '#B71C1C'; return; }
+
+  msg.textContent = '⏳ Buscando...';
+  msg.style.color = 'var(--aqua)';
+
   try {
     const res = await fetch(WEBAPP_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload),
-      signal: ctrl.signal
+      body: JSON.stringify({ action: 'buscar', cedula })
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
+    const data = await res.json();
 
-// ================= EVENTOS INICIALES =================
-document.getElementById('cedulaInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    buscarEmpleado();
-  }
-});
-
-document.addEventListener('change', e => {
-  if (e.target.name === 'interes') {
-    const esSi = e.target.value === 'Sí';
-    document.getElementById('optInteresSi').classList.toggle('active', esSi);
-    document.getElementById('optInteresNo').classList.toggle('active', !esSi);
-    setMsg('formMsg', '');
-
-    if (!esSi) {
-      limpiarSeleccionMoto();
-    }
-  }
-});
-
-// ================= BUSCAR =================
-async function buscarEmpleado() {
-  if (buscando) return;
-  const cedula = document.getElementById('cedulaInput').value.trim();
-
-  if (!cedula) {
-    setMsg('verifyMsg', '⚠️ Escribe tu número de cédula.', 'error');
-    return;
-  }
-
-  const btn = document.getElementById('btnBuscar');
-  buscando = true;
-  btn.disabled = true;
-  btn.textContent = '⏳ Buscando...';
-  setMsg('verifyMsg', '⏳ Buscando tus datos...', 'info');
-
-  try {
-    const data = await apiPost({ action: 'buscar', cedula });
-
-    if (!data || !data.ok || !data.empleado) {
-      setMsg('verifyMsg', '❌ ' + ((data && data.error) || MENSAJE_GH), 'error');
+    if (!data.ok) {
+      msg.textContent = '❌ ' + (data.error || MENSAJE_GH);
+      msg.style.color = '#B71C1C';
       return;
     }
 
     empleadoActual = data.empleado;
 
-    const fechaIng = parseFecha(empleadoActual.fechaIngreso);
-    const fechaCorte = obtenerFechaCorte();
-    const salarioNum = parseNumeroSeguro(empleadoActual.salario);
-    const montoServidor = parseNumeroSeguro(empleadoActual.indemTotal);
-    const cuotaServidor = parseNumeroSeguro(empleadoActual.cuota);
+    document.getElementById('infoNombre').textContent = empleadoActual.nombre;
+    document.getElementById('infoCedula').textContent = empleadoActual.cedula;
+    document.getElementById('infoCargo').textContent = empleadoActual.cargo;
+    document.getElementById('infoIngreso').textContent = empleadoActual.fechaIngreso;
+    document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios;
 
-    antiguedadActual = fechaIng ? calcularAntiguedad360(fechaIng, fechaCorte) : null;
+    document.getElementById('calcIndem').textContent = Number(empleadoActual.indemTotal).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+    document.getElementById('calcCuota').textContent = Number(empleadoActual.cuota).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
 
-    // Recálculo exacto cuando el servidor envía salario y fecha de ingreso válidos
-    if (Number.isFinite(salarioNum) && salarioNum > 0 && antiguedadActual) {
-      creditoActual = calcularCreditoDesdeAntiguedad(salarioNum, antiguedadActual);
-    } else if (Number.isFinite(montoServidor) && montoServidor >= 0) {
-      creditoActual = round2(montoServidor);
-    } else if (Number.isFinite(cuotaServidor) && cuotaServidor >= 0) {
-      creditoActual = round2(cuotaServidor * PLAZO_MESES);
+    if (empleadoActual.esGerente || /gerente/i.test(empleadoActual.cargo || '')) {
+      document.getElementById('bloqueoGerente').classList.remove('hidden');
+      document.getElementById('btnContinuar').disabled = true;
+      document.getElementById('btnContinuar').classList.add('opacity-50');
     } else {
-      creditoActual = 0;
+      document.getElementById('bloqueoGerente').classList.add('hidden');
+      document.getElementById('btnContinuar').disabled = false;
+      document.getElementById('btnContinuar').classList.remove('opacity-50');
     }
 
-    cuotaActual = round2(creditoActual / PLAZO_MESES);
-
-    document.getElementById('infoNombre').textContent = empleadoActual.nombre || '—';
-    document.getElementById('infoCedula').textContent = empleadoActual.cedula || cedula;
-    document.getElementById('infoCargo').textContent = empleadoActual.cargo || '—';
-    document.getElementById('infoIngreso').textContent = fechaIng ? formatearFechaDMY(fechaIng) : (empleadoActual.fechaIngreso || '—');
-    document.getElementById('infoAntiguedad').textContent = formatearAntiguedad(
-      antiguedadActual,
-      parseNumeroSeguro(empleadoActual.antiguedadAnios) || 0
-    );
-
-    document.getElementById('calcCredito').textContent = fmtMoney(creditoActual);
-    document.getElementById('calcCuota').textContent = fmtMoney(cuotaActual);
-
-    const bloqueado = esCargoGerencia(empleadoActual);
-    document.getElementById('bloqueoGerente').classList.toggle('hidden', !bloqueado);
-    document.getElementById('btnContinuar').disabled = bloqueado;
-
-    setMsg('verifyMsg', '');
+    msg.textContent = '';
     show('stepInfo');
   } catch (err) {
-    const esTimeout = err && err.name === 'AbortError';
-    setMsg(
-      'verifyMsg',
-      esTimeout ? '⚠️ La consulta tardó demasiado. Intenta de nuevo.' : '⚠️ ' + MENSAJE_GH,
-      'error'
-    );
+    msg.textContent = '⚠️ ' + MENSAJE_GH;
+    msg.style.color = '#B71C1C';
     console.error(err);
-  } finally {
-    buscando = false;
-    btn.disabled = false;
-    btn.textContent = '🔍 Verificar mi cédula';
   }
 }
 
 // ================= CONTINUAR =================
 function goToCatalog() {
-  if (!empleadoActual || esCargoGerencia(empleadoActual)) return;
+  if (empleadoActual?.esGerente || /gerente/i.test(empleadoActual?.cargo || '')) return;
   renderMotos();
   show('stepCatalog');
 }
 
 // ================= RENDER DE MOTOS =================
-function limpiarSeleccionMoto() {
-  motoSeleccionada = null;
-  primaSeleccionada = 0;
-  cuotaConPrimaSeleccionada = 0;
-  estadoSeleccionado = '';
-  document.querySelectorAll('.moto-card').forEach(c => {
-    c.classList.remove('selected');
-    c.setAttribute('aria-checked', 'false');
-  });
-}
-
 function renderMotos() {
-  limpiarSeleccionMoto();
-  document.getElementById('cuotaRef').textContent = fmtMoney(cuotaActual);
-  document.getElementById('creditoRef').textContent = fmtMoney(creditoActual);
+  const cuotaEmp = Number(empleadoActual.cuota) || 0;
+  document.getElementById('cuotaRef').textContent = cuotaEmp.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
 
   const grid = document.getElementById('motosGrid');
   grid.innerHTML = '';
 
   MOTOS.forEach(m => {
-    const precio = round2(m.precio);
-    const cuotaMoto = round2(precio / PLAZO_MESES);
-    const primaNecesaria = round2(Math.max(0, precio - creditoActual));
-    const primaMax20 = round2(precio * PORCENTAJE_PRIMA_MAX);
-    const cuotaConPrima = round2(Math.min(creditoActual, precio) / PLAZO_MESES);
+    const cuotaMoto = m.precio / 18;
+    const diff = cuotaMoto - cuotaEmp;
+    const primaNecesaria = diff > 0 ? diff * 18 : 0;
+    const primaMax20 = m.precio * 0.20;
 
     let estado = 'green';
     let detalleHTML = '';
 
-    if (primaNecesaria <= 0.005) {
+    if (cuotaEmp >= cuotaMoto) {
       estado = 'green';
       detalleHTML = `
         <div class="badge-green text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
           ✓ Puedes financiar esta moto
         </div>
         <div class="text-[11px] mt-1" style="color:var(--muted)">
-          Cuota mensual: C$ ${fmtMoney(cuotaMoto)} /mes
+          Cuota moto: C$ ${cuotaMoto.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})} /mes
         </div>
       `;
-    } else if (primaNecesaria <= primaMax20 + 0.005) {
+    } else if (primaNecesaria <= primaMax20) {
       estado = 'red';
       detalleHTML = `
         <div class="badge-red text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
           ⚠️ Requiere prima
         </div>
         <div class="text-[12px] mt-2 font-bold" style="color:var(--red-text)">
-          Prima requerida: C$ ${fmtMoney(primaNecesaria)}
+          Prima requerida: C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}
         </div>
         <div class="text-[11px] mt-1" style="color:var(--muted)">
-          Tu cuota mensual con prima: <b>C$ ${fmtMoney(cuotaConPrima)} /mes</b>
-        </div>
-        <div class="text-[10px]" style="color:var(--muted)">
-          (Cuota sin prima: C$ ${fmtMoney(cuotaMoto)} /mes)
+          Cuota moto: C$ ${cuotaMoto.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})} /mes
         </div>
       `;
     } else {
@@ -708,7 +369,8 @@ function renderMotos() {
           🚫 Consultar Gestión Humana
         </div>
         <div class="text-[11px] mt-2" style="color:var(--blocked-text)">
-          La prima requerida (C$ ${fmtMoney(primaNecesaria)}) supera el 20% del valor de la moto. <b>${escapeHTML(MENSAJE_GH)}</b>
+          La prima requerida (C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})})
+          supera el 20% del valor de la moto. <b>${MENSAJE_GH}</b>
         </div>
       `;
     }
@@ -716,146 +378,109 @@ function renderMotos() {
     const card = document.createElement('div');
     card.className = `moto-card ${estado}`;
     card.dataset.id = m.id;
-    card.setAttribute('role', 'radio');
-    card.setAttribute('aria-checked', 'false');
     card.innerHTML = `
       <div class="flex items-start justify-between gap-2">
-        <div class="font-bold text-sm">${escapeHTML(m.nombre)}</div>
-        <span class="price-tag">C$ ${fmtMoney(precio)}</span>
+        <div class="font-bold text-sm">${m.nombre}</div>
+        <span class="price-tag">C$ ${m.precio.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}</span>
       </div>
       ${detalleHTML}
     `;
 
-    const seleccionar = () => {
-      limpiarSeleccionMoto();
-      card.classList.add('selected');
-      card.setAttribute('aria-checked', 'true');
-      motoSeleccionada = m;
-      primaSeleccionada = estado === 'red' ? primaNecesaria : 0;
-      cuotaConPrimaSeleccionada = estado === 'green' ? cuotaMoto : cuotaConPrima;
-      estadoSeleccionado = estado;
-      setMsg('formMsg', '');
-    };
-
     if (estado !== 'blocked') {
-      card.tabIndex = 0;
-      card.addEventListener('click', seleccionar);
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          seleccionar();
-        }
-      });
+      card.onclick = () => {
+        document.querySelectorAll('.moto-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        motoSeleccionada = m;
+        primaSeleccionada = primaNecesaria;
+        estadoSeleccionado = estado;
+        document.getElementById('motoSelect').value = m.nombre;
+      };
     } else {
-      card.setAttribute('aria-disabled', 'true');
+      card.style.cursor = 'not-allowed';
     }
 
     grid.appendChild(card);
   });
 }
 
+// ================= RADIO =================
+document.addEventListener('change', e => {
+  if (e.target.name === 'interes') {
+    document.getElementById('optInteresSi').classList.toggle('active', e.target.value === 'Sí');
+    document.getElementById('optInteresNo').classList.toggle('active', e.target.value === 'No');
+  }
+});
+
 // ================= ENVIAR =================
 async function enviarSolicitud() {
-  if (enviando || !empleadoActual) return;
-
+  const msg = document.getElementById('formMsg');
   const motivo = document.getElementById('motivoInput').value.trim();
-  const interesRadio = document.querySelector('input[name="interes"]:checked');
+  const interesSeleccionado = document.querySelector('input[name="interes"]:checked');
 
-  if (!interesRadio) {
-    setMsg('formMsg', '⚠️ Indica si estás interesado en la consulta.', 'warn');
+  if (!interesSeleccionado) {
+    msg.textContent = '⚠️ Indica si estás interesado en la consulta';
     return;
   }
 
-  const interes = interesRadio.value;
-  const esSi = interes === 'Sí';
+  const interes = interesSeleccionado.value;
+  const autoriza = interes === 'Sí';
 
-  if (esSi && !motoSeleccionada) {
-    setMsg('formMsg', '⚠️ Selecciona la moto que te interesa.', 'warn');
+  if (interes === 'Sí' && !motoSeleccionada) {
+    msg.textContent = '⚠️ Selecciona la moto que te interesa';
     return;
   }
 
-  const btn = document.getElementById('btnEnviar');
-  enviando = true;
-  btn.disabled = true;
-  btn.textContent = '⏳ Enviando...';
-  setMsg('formMsg', '⏳ Registrando tu respuesta...', 'info');
-
-  const antiguedadEnvio = antiguedadActual
-    ? round2(antiguedadActual.aniosDecimales)
-    : round2(parseNumeroSeguro(empleadoActual.antiguedadAnios) || 0);
-
-  const payload = {
-    action: 'solicitud',
-    cedula: empleadoActual.cedula,
-    nombre: empleadoActual.nombre,
-    cargo: empleadoActual.cargo,
-    salario: parseNumeroSeguro(empleadoActual.salario) || 0,
-    antiguedadAnios: antiguedadEnvio,
-    // Nombres de campos conservados para compatibilidad con Code.gs actual
-    indemTotal: creditoActual,
-    cuota: cuotaActual,
-    moto: esSi ? motoSeleccionada.nombre : '',
-    precioMoto: esSi ? round2(motoSeleccionada.precio) : 0,
-    cuotaMoto: esSi ? round2(motoSeleccionada.precio / PLAZO_MESES) : 0,
-    primaRequerida: esSi ? round2(primaSeleccionada) : 0,
-    estado: esSi ? estadoSeleccionado : '',
-    motivo,
-    interes,
-    autoriza: esSi
-  };
+  msg.textContent = '⏳ Enviando...';
 
   try {
-    const data = await apiPost(payload);
-    if (!data || !data.ok) {
-      throw new Error((data && data.error) || MENSAJE_GH);
-    }
-
-    const summary = document.getElementById('doneSummary');
-    summary.innerHTML = `
-      <div><b>Colaborador:</b> ${escapeHTML(empleadoActual.nombre || '—')}</div>
-      <div><b>Interés:</b> ${escapeHTML(interes)}</div>
-      ${esSi ? `
-        <div><b>Moto seleccionada:</b> ${escapeHTML(motoSeleccionada.nombre)}</div>
-        ${primaSeleccionada > 0 ? `<div><b>Prima requerida:</b> C$ ${fmtMoney(primaSeleccionada)}</div>` : ''}
-        <div><b>Cuota mensual estimada:</b> C$ ${fmtMoney(cuotaConPrimaSeleccionada)} /mes</div>
-      ` : ''}
-    `;
-
-    setMsg('formMsg', '');
+    const res = await fetch(WEBAPP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        action: 'solicitud',
+        cedula: empleadoActual.cedula,
+        nombre: empleadoActual.nombre,
+        cargo: empleadoActual.cargo,
+        salario: empleadoActual.salario,
+        antiguedadAnios: empleadoActual.antiguedadAnios,
+        indemTotal: empleadoActual.indemTotal,
+        cuota: empleadoActual.cuota,
+        moto: motoSeleccionada ? motoSeleccionada.nombre : '',
+        precioMoto: motoSeleccionada ? motoSeleccionada.precio : 0,
+        cuotaMoto: motoSeleccionada ? Math.round((motoSeleccionada.precio / 18) * 100) / 100 : 0,
+        primaRequerida: primaSeleccionada,
+        estado: estadoSeleccionado,
+        motivo,
+        interes,
+        autoriza
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || MENSAJE_GH);
     show('stepDone');
   } catch (err) {
-    const esTimeout = err && err.name === 'AbortError';
-    setMsg(
-      'formMsg',
-      esTimeout ? '⚠️ El envío tardó demasiado. Verifica antes de reintentar.' : '⚠️ ' + MENSAJE_GH,
-      'error'
-    );
+    msg.textContent = '⚠️ ' + MENSAJE_GH;
     console.error(err);
-  } finally {
-    enviando = false;
-    btn.disabled = false;
-    btn.textContent = '📤 Enviar respuesta';
   }
 }
 
 // ================= RESET =================
 function resetFlow() {
   empleadoActual = null;
-  creditoActual = 0;
-  cuotaActual = 0;
-  antiguedadActual = null;
-  limpiarSeleccionMoto();
-
+  motoSeleccionada = null;
+  primaSeleccionada = 0;
+  estadoSeleccionado = '';
   document.getElementById('cedulaInput').value = '';
+  document.getElementById('motoSelect').value = '';
   document.getElementById('motivoInput').value = '';
-  document.querySelectorAll('input[name="interes"]').forEach(r => { r.checked = false; });
+  document.querySelectorAll('input[name="interes"]').forEach(r => r.checked = false);
   document.getElementById('optInteresSi').classList.remove('active');
   document.getElementById('optInteresNo').classList.remove('active');
-  setMsg('verifyMsg', '');
-  setMsg('formMsg', '');
+  document.getElementById('verifyMsg').textContent = '';
+  document.getElementById('formMsg').textContent = '';
   document.getElementById('bloqueoGerente').classList.add('hidden');
   document.getElementById('btnContinuar').disabled = false;
-  document.getElementById('doneSummary').innerHTML = '';
+  document.getElementById('btnContinuar').classList.remove('opacity-50');
   show('stepVerify');
 }
 </script>
