@@ -1,404 +1,635 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ML CORP. — Feria de Crédito para Motocicletas</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  :root {
-    --bg:#0A0C0E; --card:#111418; --subtle:#171B20; --border:#22272E;
-    --text:#F4F6F8; --muted:#8B95A2; --aqua:#00E5D1; --aqua-on:#0A0C0E;
-  }
-  html.light {
-    --bg:#ECEAE4; --card:#F6F5F1; --subtle:#E3E0D8; --border:#D5D1C7;
-    --text:#1E242B; --muted:#55606E; --aqua:#008B7E; --aqua-on:#F6F5F1;
-  }
-  body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); transition:.25s; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:1rem; }
-  .subtle-card { background:var(--subtle); border:1px solid var(--border); border-radius:.75rem; }
-  .input-base { width:100%; padding:.65rem .85rem; border-radius:.75rem;
-    background:var(--subtle); border:1px solid var(--border); color:var(--text); font-size:.9rem; outline:none; }
-  .input-base:focus { border-color:var(--aqua); }
-  .label-base { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted); }
-  .btn-aqua { background:var(--aqua); color:var(--aqua-on); font-weight:700; padding:.65rem 1.25rem; border-radius:.75rem; }
-  .btn-ghost { background:var(--subtle); border:1px solid var(--border); color:var(--text); padding:.65rem 1.25rem; border-radius:.75rem; font-weight:600; }
-  .btn-ghost:hover { border-color:var(--aqua); }
-  .hidden { display:none !important; }
-  .pill-ok { background: rgba(0,229,209,.12); border:1px solid rgba(0,229,209,.35); color: var(--aqua); padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
-  .pill-warn { background: rgba(255,170,0,.12); border:1px solid rgba(255,170,0,.35); color:#FFB020; padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
-  .pill-danger { background: rgba(255,80,80,.12); border:1px solid rgba(255,80,80,.35); color:#FF6060; padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Corp. — Feria de Crédito para Motocicletas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0b1116;
+      --card: #121b22;
+      --subtle: #0e161c;
+      --border: #1f2e38;
+      --text: #eaf2f6;
+      --muted: #8ea3b0;
+      --aqua: #00e5d1;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f7f9;
+      --card: #ffffff;
+      --subtle: #eef4f7;
+      --border: #d5e0e6;
+      --text: #0f1c24;
+      --muted: #526775;
+      --aqua: #009c8e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .subtle-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+
+    .label-base {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .input-base {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      outline: none;
+    }
+
+    .input-base:focus {
+      border-color: var(--aqua);
+    }
+
+    .btn-aqua {
+      background: var(--aqua);
+      color: #06211e;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-aqua:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--aqua);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pill-ok {
+      display: inline-block;
+      background: rgba(0, 229, 209, 0.12);
+      border: 1px solid rgba(0, 229, 209, 0.35);
+      color: var(--aqua);
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.5rem;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-warn {
+      display: inline-block;
+      background: rgba(255, 170, 0, 0.12);
+      border: 1px solid rgba(255, 170, 0, 0.35);
+      color: #ffb020;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.5rem;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-danger {
+      display: inline-block;
+      background: rgba(255, 80, 80, 0.12);
+      border: 1px solid rgba(255, 80, 80, 0.35);
+      color: #ff6060;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.5rem;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body class="min-h-screen p-6">
-<div class="max-w-xl mx-auto space-y-6">
+  <div class="max-w-xl mx-auto space-y-6">
 
-  <!-- HEADER -->
-  <div class="flex items-start justify-between gap-3">
-    <div>
-      <div class="text-xs font-bold tracking-widest" style="color:var(--aqua)">ML CORP.</div>
-      <h1 class="text-2xl font-bold mt-1">Feria de Crédito para Motocicletas</h1>
-      <p class="text-sm" style="color:var(--muted)">Verifica tus datos para conocer tu prima, indemnización y opciones de pago.</p>
-    </div>
-    <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs">🌙 Noche</button>
-  </div>
-
-  <!-- PASO 1: LOGIN -->
-  <div id="stepVerify" class="card p-5 space-y-4">
-    <h2 class="text-sm font-bold" style="color:var(--aqua)">1. Tus datos</h2>
-    <div>
-      <label class="label-base">Nombre completo</label>
-      <input id="nombreInput" class="input-base mt-1" placeholder="Ej. Juan Pérez" autocomplete="off" />
-    </div>
-    <div>
-      <label class="label-base">Número de cédula</label>
-      <input id="cedulaInput" class="input-base mt-1" placeholder="Ej. 001-010190-1001A" autocomplete="off" />
-      <p class="text-xs mt-1" style="color:var(--muted)">Puedes escribirla con o sin guiones, en mayúsculas o minúsculas.</p>
-    </div>
-    <button onclick="buscarEmpleado()" class="btn-aqua w-full">🔍 Verificar mis datos</button>
-    <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
-  </div>
-
-  <!-- PASO 2: INFO + CÁLCULOS -->
-  <div id="stepInfo" class="card p-5 space-y-4 hidden">
-    <h2 class="text-sm font-bold" style="color:var(--aqua)">2. Confirma que eres tú</h2>
-
-    <div class="subtle-card p-4 space-y-1 text-sm">
-      <div><b>Nombre:</b> <span id="infoNombre"></span></div>
-      <div><b>Cédula:</b> <span id="infoCedula"></span></div>
-      <div><b>Área:</b> <span id="infoArea"></span></div>
-      <div><b>Salario mensual:</b> C$ <span id="infoSalario"></span></div>
-      <div><b>Antigüedad:</b> <span id="infoAntiguedad"></span> años</div>
+    <!-- ENCABEZADO -->
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold tracking-widest" style="color:var(--aqua)">ML CORP.</div>
+        <h1 class="text-2xl font-bold mt-1">Feria de Crédito para Motocicletas</h1>
+        <p class="text-sm" style="color:var(--muted)">
+          Verifica tus datos para conocer tu prima, indemnización y opciones de pago.
+        </p>
+      </div>
+      <button id="themeBtn" type="button" onclick="toggleTheme()" class="btn-ghost text-xs">
+        ☀️ Día
+      </button>
     </div>
 
-    <!-- BLOQUE DE CÁLCULOS -->
-    <div class="subtle-card p-4 space-y-3">
-      <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Cálculos disponibles</div>
+    <!-- PASO 1: INICIO DE SESIÓN -->
+    <div id="stepVerify" class="card p-5 space-y-4">
+      <h2 class="text-sm font-bold" style="color:var(--aqua)">1. Tus datos</h2>
 
-      <div class="grid grid-cols-2 gap-3 text-sm">
-        <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase" style="color:var(--muted)">Prima disponible</div>
-          <div class="text-lg font-bold">C$ <span id="calcPrima">0.00</span></div>
-        </div>
-        <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase" style="color:var(--muted)">Indemnización total</div>
-          <div class="text-lg font-bold">C$ <span id="calcIndemTotal">0.00</span></div>
-        </div>
-        <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase" style="color:var(--muted)">Retenida (1 año)</div>
-          <div class="text-lg font-bold">C$ <span id="calcIndemRet">0.00</span></div>
-        </div>
-        <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
-          <div class="text-[11px] uppercase" style="color:var(--aqua)">Indemnización disponible</div>
-          <div class="text-lg font-bold" style="color:var(--aqua)">C$ <span id="calcIndemDisp">0.00</span></div>
-        </div>
+      <div>
+        <label class="label-base" for="nombreInput">Nombre completo</label>
+        <input id="nombreInput" class="input-base mt-1" placeholder="Ej. Juan Pérez López" autocomplete="off" />
       </div>
 
-      <div id="calcNota" class="text-xs" style="color:var(--muted)"></div>
+      <div>
+        <label class="label-base" for="cedulaInput">Número de cédula</label>
+        <input id="cedulaInput" class="input-base mt-1" placeholder="Ej. 001-010190-1001A" autocomplete="off" />
+        <p class="text-xs mt-1" style="color:var(--muted)">
+          Puedes escribirla con o sin guiones, en mayúsculas o minúsculas.
+        </p>
+      </div>
+
+      <button id="btnBuscar" type="button" onclick="buscarEmpleado()" class="btn-aqua w-full">
+        🔍 Verificar mis datos
+      </button>
+      <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
     </div>
 
-    <div id="bloqueoGerente" class="hidden subtle-card p-4 space-y-2" style="border-color:#FF6060">
-      <div class="pill-danger">No aplica para gerentes</div>
-      <p class="text-sm">Este beneficio no está disponible para puestos de gerencia. Por favor, contacta al Área de Gestión Humana para más información.</p>
-    </div>
+    <!-- PASO 2: INFO + CÁLCULOS -->
+    <div id="stepInfo" class="card p-5 space-y-4 hidden">
+      <h2 class="text-sm font-bold" style="color:var(--aqua)">2. Confirma que eres tú</h2>
 
-    <div class="flex gap-2">
-      <button onclick="resetFlow()" class="btn-ghost">⬅ No soy yo</button>
-      <button id="btnContinuar" onclick="goToForm()" class="btn-aqua flex-1">Continuar ➜</button>
-    </div>
-  </div>
+      <div class="subtle-card p-4 space-y-1 text-sm">
+        <div><b>Nombre:</b> <span id="infoNombre"></span></div>
+        <div><b>Cédula:</b> <span id="infoCedula"></span></div>
+        <div><b>Área:</b> <span id="infoArea"></span></div>
+        <div><b>Salario mensual:</b> C$ <span id="infoSalario"></span></div>
+        <div><b>Antigüedad:</b> <span id="infoAntiguedad"></span> años</div>
+      </div>
 
-  <!-- PASO 3: SOLICITUD -->
-  <div id="stepForm" class="card p-5 space-y-4 hidden">
-    <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Solicitud de crédito</h2>
+      <!-- BLOQUE DE CÁLCULOS -->
+      <div class="subtle-card p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">
+          Cálculos disponibles
+        </div>
 
-    <div>
-      <label class="label-base">Monto solicitado (C$)</label>
-      <input id="montoInput" type="number" min="0" step="100" class="input-base mt-1" placeholder="Ej. 15000" />
-    </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
+            <div class="text-[11px] uppercase" style="color:var(--muted)">Prima disponible</div>
+            <div class="text-lg font-bold">C$ <span id="calcPrima">0.00</span></div>
+          </div>
+          <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
+            <div class="text-[11px] uppercase" style="color:var(--muted)">Indemnización total</div>
+            <div class="text-lg font-bold">C$ <span id="calcIndemTotal">0.00</span></div>
+          </div>
+          <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
+            <div class="text-[11px] uppercase" style="color:var(--muted)">Retenida (1 año)</div>
+            <div class="text-lg font-bold">C$ <span id="calcIndemRet">0.00</span></div>
+          </div>
+          <div class="p-3 rounded-xl" style="background:var(--card); border:1px solid var(--border)">
+            <div class="text-[11px] uppercase" style="color:var(--aqua)">Indemnización disponible</div>
+            <div class="text-lg font-bold" style="color:var(--aqua)">
+              C$ <span id="calcIndemDisp">0.00</span>
+            </div>
+          </div>
+        </div>
 
-    <div>
-      <label class="label-base">Plazo (meses)</label>
-      <select id="plazoSelect" class="input-base mt-1">
-        <option value="12">12 meses</option>
-        <option value="24" selected>24 meses</option>
-        <option value="36">36 meses</option>
-      </select>
-    </div>
+        <div id="calcNota" class="text-xs" style="color:var(--muted)"></div>
+      </div>
 
-    <div class="subtle-card p-4 space-y-2">
-      <div class="flex justify-between text-sm"><span>Cuota estimada:</span> <b id="cuotaEstimada">C$ 0.00</b></div>
-      <div class="text-[11px]" style="color:var(--muted)">Cálculo informativo sin intereses.</div>
-    </div>
+      <div id="bloqueoGerente" class="hidden subtle-card p-4 space-y-2" style="border-color:#ff6060">
+        <div class="pill-danger">No aplica para gerentes</div>
+        <p class="text-sm">
+          Este beneficio no está disponible para puestos de gerencia. Por favor, contacte al Área de Gestión Humana para más información.
+        </p>
+      </div>
 
-    <div class="subtle-card p-4 space-y-3">
-      <div class="text-xs font-bold uppercase" style="color:var(--aqua)">¿Cómo quieres cubrir el crédito?</div>
-      <label class="flex items-start gap-2 text-sm">
-        <input id="usarIndemCheck" type="checkbox" class="w-4 h-4 mt-1" onchange="recalcular()" />
-        <span>Usar mi <b>indemnización disponible</b> como parte del pago.</span>
-      </label>
-      <label class="flex items-start gap-2 text-sm">
-        <input id="usarPrimaCheck" type="checkbox" class="w-4 h-4 mt-1" onchange="recalcular()" />
-        <span>Usar mi <b>prima disponible</b> como parte del pago.</span>
-      </label>
-      <div class="text-xs" style="color:var(--muted)">
-        Puedes marcar una o ambas. El monto restante se financia a cuotas.
+      <div class="flex gap-2">
+        <button type="button" onclick="resetFlow()" class="btn-ghost">⬅ No soy yo</button>
+        <button id="btnContinuar" type="button" onclick="goToForm()" class="btn-aqua flex-1">
+          Continuar ➜
+        </button>
       </div>
     </div>
 
-    <div class="subtle-card p-4 space-y-2">
-      <div class="flex justify-between text-sm"><span>Aporte de indemnización:</span> <b>C$ <span id="aporteIndem">0.00</span></b></div>
-      <div class="flex justify-between text-sm"><span>Aporte de prima:</span> <b>C$ <span id="aportePrima">0.00</span></b></div>
-      <div class="flex justify-between text-sm"><span>Saldo a financiar:</span> <b style="color:var(--aqua)">C$ <span id="saldoFin">0.00</span></b></div>
+    <!-- PASO 3: SOLICITUD -->
+    <div id="stepForm" class="card p-5 space-y-4 hidden">
+      <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Solicitud de crédito</h2>
+
+      <div>
+        <label class="label-base" for="montoInput">Monto solicitado (C$)</label>
+        <input id="montoInput" type="number" min="0" step="100" class="input-base mt-1" placeholder="Ej. 15000" />
+      </div>
+
+      <div>
+        <label class="label-base" for="plazoSelect">Plazo (meses)</label>
+        <select id="plazoSelect" class="input-base mt-1">
+          <option value="6">6 meses</option>
+          <option value="12">12 meses</option>
+          <option value="18">18 meses</option>
+          <option value="24" selected>24 meses</option>
+          <option value="36">36 meses</option>
+        </select>
+      </div>
+
+      <div class="subtle-card p-4 space-y-2">
+        <div class="flex justify-between text-sm">
+          <span>Cuota estimada:</span>
+          <b id="cuotaEstimada">C$ 0.00</b>
+        </div>
+        <div class="text-[11px]" style="color:var(--muted)">Cálculo informativo sin intereses.</div>
+      </div>
+
+      <div class="subtle-card p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">
+          ¿Cómo quieres cubrir el crédito?
+        </div>
+
+        <label class="flex items-start gap-2 text-sm cursor-pointer">
+          <input id="usarIndemCheck" type="checkbox" class="w-4 h-4 mt-1" />
+          <span>
+            Usar mi <b>indemnización disponible</b> (C$ <span id="dispIndemLabel">0.00</span>) como parte del pago.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-2 text-sm cursor-pointer">
+          <input id="usarPrimaCheck" type="checkbox" class="w-4 h-4 mt-1" />
+          <span>
+            Usar mi <b>prima disponible</b> (C$ <span id="dispPrimaLabel">0.00</span>) como parte del pago.
+          </span>
+        </label>
+
+        <div class="text-xs" style="color:var(--muted)">
+          Puedes marcar una o ambas. Si superan el monto solicitado, solo se descuenta lo necesario.
+        </div>
+      </div>
+
+      <div class="subtle-card p-4 space-y-2">
+        <div class="flex justify-between text-sm">
+          <span>Aporte de indemnización:</span>
+          <b>C$ <span id="aporteIndem">0.00</span></b>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span>Aporte de prima:</span>
+          <b>C$ <span id="aportePrima">0.00</span></b>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span>Saldo a financiar:</span>
+          <b style="color:var(--aqua)">C$ <span id="saldoFin">0.00</span></b>
+        </div>
+      </div>
+
+      <div>
+        <label class="label-base" for="motivoInput">Motivo (opcional)</label>
+        <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Moto para transporte" />
+      </div>
+
+      <label class="flex items-center gap-2 text-sm cursor-pointer">
+        <input id="autorizaCheck" type="checkbox" class="w-4 h-4" />
+        Autorizo descuento por nómina.
+      </label>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="resetFlow()" class="btn-ghost">⬅ Cancelar</button>
+        <button id="btnEnviar" type="button" onclick="enviarSolicitud()" class="btn-aqua flex-1">
+          📤 Enviar solicitud
+        </button>
+      </div>
+      <div id="formMsg" class="text-xs font-semibold"></div>
     </div>
 
-    <div>
-      <label class="label-base">Motivo (opcional)</label>
-      <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Moto para transporte" />
+    <!-- PASO 4: HECHO -->
+    <div id="stepDone" class="card p-6 space-y-3 hidden text-center">
+      <div class="text-4xl">✅</div>
+      <h2 class="text-lg font-bold">¡Solicitud enviada!</h2>
+      <p class="text-sm" style="color:var(--muted)">
+        Tu solicitud fue registrada correctamente. Gestión Humana se pondrá en contacto contigo.
+      </p>
+      <div class="pt-2">
+        <button type="button" onclick="resetFlow()" class="btn-ghost">
+          Realizar otra consulta
+        </button>
+      </div>
     </div>
 
-    <label class="flex items-center gap-2 text-sm">
-      <input id="autorizaCheck" type="checkbox" class="w-4 h-4" />
-      Autorizo descuento por nómina.
-    </label>
-
-    <div class="flex gap-2">
-      <button onclick="resetFlow()" class="btn-ghost">⬅ Cancelar</button>
-      <button onclick="enviarSolicitud()" class="btn-aqua flex-1">📤 Enviar solicitud</button>
-    </div>
-    <div id="formMsg" class="text-xs font-semibold" style="color:var(--aqua)"></div>
   </div>
 
-  <!-- PASO 4: DONE -->
-  <div id="stepDone" class="card p-6 space-y-3 hidden text-center">
-    <div class="text-4xl">✅</div>
-    <h2 class="text-lg font-bold">¡Solicitud enviada!</h2>
-    <p class="text-sm" style="color:var(--muted)">Tu solicitud fue registrada. Un asesor te contactará pronto.</p>
-    <button onclick="resetFlow()" class="btn-ghost">Hacer otra consulta</button>
-  </div>
+  <script>
+    // AJUSTAR: coloca aquí la URL real de tu Web App de Google Apps Script
+    const WEBAPP_URL = 'TU_URL_DE_WEBAPP_AQUI';
 
-</div>
+    // ================== ESTADO ==================
+    let empleadoActual = null;
+    let calculos = { prima: 0, indemTotal: 0, indemRet: 0, indemDisp: 0, esGerente: false };
 
-<script>
-// ================= CONFIG =================
-const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
-
-// ================= TEMA =================
-function applyTheme(mode) {
-  const html = document.documentElement;
-  const btn = document.getElementById('themeBtn');
-  if (mode === 'light') { html.classList.add('light'); btn.textContent = '☀️ Día'; }
-  else { html.classList.remove('light'); btn.textContent = '🌙 Noche'; }
-  localStorage.setItem('mlcorp_theme', mode);
-}
-function toggleTheme() {
-  applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
-}
-(function initTheme(){ applyTheme(localStorage.getItem('mlcorp_theme') || 'dark'); })();
-
-// ================= ESTADO =================
-let empleadoActual = null;
-let calculos = { prima:0, indemTotal:0, indemRet:0, indemDisp:0, esGerente:false };
-
-function show(id) {
-  ['stepVerify','stepInfo','stepForm','stepDone'].forEach(s => {
-    document.getElementById(s).classList.toggle('hidden', s !== id);
-  });
-}
-
-// ================= UTILIDADES DE CÁLCULO =================
-function calcularBeneficios(emp) {
-  const salario = Number(emp.salario) || 0;
-  const anios = Number(emp.antiguedadAnios) || 0;
-  const area = String(emp.area || '').toLowerCase();
-  const nombre = String(emp.nombre || '').toLowerCase();
-
-  // Detecta gerente (área o nombre con "gerencia")
-  const esGerente = area.includes('gerencia') || nombre.includes('gerente');
-
-  // PRIMA: se asume una prima equivalente al salario mensual por año trabajado (ajustar según política)
-  // Si quieres otra fórmula, cambia aquí.
-  const prima = salario; // prima base (1 salario)
-
-  // INDEMNIZACIÓN: 1 salario por año trabajado (ajustar según política)
-  const indemTotal = salario * anios;
-
-  // Retenida: 1 año obligatorio que la empresa debe conservar
-  const indemRet = salario * 1;
-  const indemDisp = Math.max(0, indemTotal - indemRet);
-
-  return { prima, indemTotal, indemRet, indemDisp, esGerente };
-}
-
-// ================= BUSCAR =================
-async function buscarEmpleado() {
-  const nombre = document.getElementById('nombreInput').value.trim();
-  const cedula = document.getElementById('cedulaInput').value.trim();
-  const msg = document.getElementById('verifyMsg');
-
-  if (!nombre) { msg.textContent = '⚠️ Escribe tu nombre completo'; msg.style.color = '#FF6060'; return; }
-  if (!cedula) { msg.textContent = '⚠️ Escribe tu número de cédula'; msg.style.color = '#FF6060'; return; }
-
-  msg.textContent = '⏳ Buscando...';
-  msg.style.color = 'var(--aqua)';
-
-  try {
-    const res = await fetch(WEBAPP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ action: 'buscar', nombre, cedula })
-    });
-    const data = await res.json();
-
-    if (!data.ok) {
-      msg.textContent = '❌ ' + (data.error || 'No se encontró');
-      msg.style.color = '#FF6060';
-      return;
+    // ================== HELPERS ==================
+    function fmt(valor) {
+      return (Number(valor) || 0).toLocaleString('es-NI', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
     }
 
-    empleadoActual = data.empleado;
-    document.getElementById('infoNombre').textContent = empleadoActual.nombre;
-    document.getElementById('infoCedula').textContent = empleadoActual.cedula;
-    document.getElementById('infoArea').textContent = empleadoActual.area;
-    document.getElementById('infoSalario').textContent = Number(empleadoActual.salario).toLocaleString('es-NI');
-    document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios;
+    function redondear2(valor) {
+      return Math.round((Number(valor) || 0) * 100) / 100;
+    }
 
-    calculos = calcularBeneficios(empleadoActual);
+    function setMsg(el, texto, color = 'var(--aqua)') {
+      el.textContent = texto;
+      el.style.color = color;
+    }
 
-    document.getElementById('calcPrima').textContent = calculos.prima.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-    document.getElementById('calcIndemTotal').textContent = calculos.indemTotal.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-    document.getElementById('calcIndemRet').textContent = calculos.indemRet.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-    document.getElementById('calcIndemDisp').textContent = calculos.indemDisp.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+    function normalizarTexto(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
 
-    const nota = document.getElementById('calcNota');
-    if (calculos.esGerente) {
-      document.getElementById('bloqueoGerente').classList.remove('hidden');
-      document.getElementById('btnContinuar').disabled = true;
-      document.getElementById('btnContinuar').classList.add('opacity-50');
-      nota.textContent = 'No aplica para gerentes.';
-    } else {
+    function toggleTheme() {
+      const html = document.documentElement;
+      const esClaro = html.getAttribute('data-theme') === 'light';
+      html.setAttribute('data-theme', esClaro ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = esClaro ? '☀️ Día' : '🌙 Noche';
+    }
+
+    function mostrar(id) {
+      ['stepVerify', 'stepInfo', 'stepForm', 'stepDone'].forEach((s) => {
+        document.getElementById(s).classList.toggle('hidden', s !== id);
+      });
+    }
+
+    // ================== UTILIDADES DE CÁLCULO ==================
+    function calcularBeneficios(emp) {
+      const salario = Number(emp.salario) || 0;
+      const anios = Math.max(0, Number(emp.antiguedadAnios) || 0);
+      const area = normalizarTexto(emp.area);
+      const cargo = normalizarTexto(emp.puesto || emp.cargo || emp.posicion);
+      const nombre = normalizarTexto(emp.nombre);
+
+      // Detecta gerencia por área, puesto/cargo o nombre
+      const esGerente =
+        area.includes('gerenc') ||
+        cargo.includes('gerenc') ||
+        cargo.includes('gerent') ||
+        nombre.includes('gerent');
+
+      // PRIMA: actualmente 1 salario mensual base.
+      // AJUSTAR: si la política real es 1 salario por año trabajado, cambia a: salario * anios
+      const prima = redondear2(salario);
+
+      // INDEMNIZACIÓN: 1 salario por año trabajado (ajustar según política)
+      const indemTotal = redondear2(salario * anios);
+
+      // Retenida: hasta 1 año (1 salario) que la empresa conserva obligatoriamente
+      const indemRet = redondear2(Math.min(indemTotal, salario));
+      const indemDisp = redondear2(Math.max(0, indemTotal - indemRet));
+
+      return { prima, indemTotal, indemRet, indemDisp, esGerente };
+    }
+
+    function calcularPlanPago(monto, plazo, usarIndem, usarPrima) {
+      const montoValido = Math.max(0, Number(monto) || 0);
+      const aporteIndem = usarIndem
+        ? redondear2(Math.min(calculos.indemDisp, montoValido))
+        : 0;
+      const restanteTrasIndem = Math.max(0, montoValido - aporteIndem);
+      const aportePrima = usarPrima
+        ? redondear2(Math.min(calculos.prima, restanteTrasIndem))
+        : 0;
+      const saldoFin = redondear2(Math.max(0, montoValido - aporteIndem - aportePrima));
+      const cuota = plazo > 0 ? redondear2(saldoFin / plazo) : 0;
+
+      return { aporteIndem, aportePrima, saldoFin, cuota };
+    }
+
+    // ================== BUSCAR ==================
+    async function buscarEmpleado() {
+      const nombre = document.getElementById('nombreInput').value.trim();
+      const cedula = document.getElementById('cedulaInput').value.trim();
+      const msg = document.getElementById('verifyMsg');
+      const btn = document.getElementById('btnBuscar');
+
+      if (!nombre) {
+        setMsg(msg, '⚠️ Escribe tu nombre completo', '#ff6060');
+        return;
+      }
+      if (!cedula) {
+        setMsg(msg, '⚠️ Escribe tu número de cédula', '#ff6060');
+        return;
+      }
+
+      btn.disabled = true;
+      setMsg(msg, '⏳ Buscando...', 'var(--aqua)');
+
+      try {
+        const res = await fetch(WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          // AJUSTAR: confirma el nombre de `action` y claves que espera tu Apps Script
+          body: JSON.stringify({ action: 'buscar', nombre, cedula })
+        });
+
+        if (!res.ok) {
+          throw new Error('Respuesta no válida del servidor (' + res.status + ')');
+        }
+
+        const data = await res.json();
+        if (!data.ok) {
+          setMsg(msg, '❌ ' + (data.error || 'No se encontró'), '#ff6060');
+          return;
+        }
+
+        empleadoActual = data.empleado || data;
+        document.getElementById('infoNombre').textContent = empleadoActual.nombre || '';
+        document.getElementById('infoCedula').textContent = empleadoActual.cedula || '';
+        document.getElementById('infoArea').textContent = empleadoActual.area || '';
+        document.getElementById('infoSalario').textContent = fmt(empleadoActual.salario);
+        document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios ?? 0;
+
+        calculos = calcularBeneficios(empleadoActual);
+
+        document.getElementById('calcPrima').textContent = fmt(calculos.prima);
+        document.getElementById('calcIndemTotal').textContent = fmt(calculos.indemTotal);
+        document.getElementById('calcIndemRet').textContent = fmt(calculos.indemRet);
+        document.getElementById('calcIndemDisp').textContent = fmt(calculos.indemDisp);
+
+        const nota = document.getElementById('calcNota');
+        const btnContinuar = document.getElementById('btnContinuar');
+
+        if (calculos.esGerente) {
+          document.getElementById('bloqueoGerente').classList.remove('hidden');
+          btnContinuar.disabled = true;
+          nota.textContent = 'No aplica para gerentes.';
+        } else {
+          document.getElementById('bloqueoGerente').classList.add('hidden');
+          btnContinuar.disabled = false;
+          nota.textContent =
+            calculos.indemDisp > 0
+              ? 'La indemnización retenida corresponde a 1 año obligatorio que la empresa conserva.'
+              : 'Aún no cuentas con excedente de indemnización disponible (se conserva hasta 1 año).';
+        }
+
+        setMsg(msg, '');
+        mostrar('stepInfo');
+      } catch (err) {
+        setMsg(msg, '⚠️ Error: ' + err.message, '#ff6060');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ================== CONTINUAR ==================
+    function goToForm() {
+      if (!empleadoActual || calculos.esGerente) return;
+      document.getElementById('dispIndemLabel').textContent = fmt(calculos.indemDisp);
+      document.getElementById('dispPrimaLabel').textContent = fmt(calculos.prima);
+      mostrar('stepForm');
+      recalcular();
+    }
+
+    // ================== RECALCULAR ==================
+    function recalcular() {
+      const monto = parseFloat(document.getElementById('montoInput').value) || 0;
+      const plazo = parseInt(document.getElementById('plazoSelect').value, 10) || 24;
+      const usarIndem = document.getElementById('usarIndemCheck').checked;
+      const usarPrima = document.getElementById('usarPrimaCheck').checked;
+
+      const { aporteIndem, aportePrima, saldoFin, cuota } = calcularPlanPago(
+        monto,
+        plazo,
+        usarIndem,
+        usarPrima
+      );
+
+      document.getElementById('aporteIndem').textContent = fmt(aporteIndem);
+      document.getElementById('aportePrima').textContent = fmt(aportePrima);
+      document.getElementById('saldoFin').textContent = fmt(saldoFin);
+      document.getElementById('cuotaEstimada').textContent = 'C$ ' + fmt(cuota);
+    }
+
+    document.getElementById('montoInput').addEventListener('input', recalcular);
+    document.getElementById('plazoSelect').addEventListener('change', recalcular);
+    document.getElementById('usarIndemCheck').addEventListener('change', recalcular);
+    document.getElementById('usarPrimaCheck').addEventListener('change', recalcular);
+
+    // ================== ENVIAR ==================
+    async function enviarSolicitud() {
+      if (!empleadoActual || calculos.esGerente) return;
+
+      const msg = document.getElementById('formMsg');
+      const btn = document.getElementById('btnEnviar');
+      const monto = parseFloat(document.getElementById('montoInput').value);
+      const plazo = parseInt(document.getElementById('plazoSelect').value, 10) || 24;
+      const motivo = document.getElementById('motivoInput').value.trim();
+      const autoriza = document.getElementById('autorizaCheck').checked;
+      const usarIndem = document.getElementById('usarIndemCheck').checked;
+      const usarPrima = document.getElementById('usarPrimaCheck').checked;
+
+      if (!Number.isFinite(monto) || monto <= 0) {
+        setMsg(msg, '⚠️ Ingresa un monto válido', '#ff6060');
+        return;
+      }
+      if (!autoriza) {
+        setMsg(msg, '⚠️ Debes autorizar el descuento por nómina', '#ff6060');
+        return;
+      }
+
+      const { aporteIndem, aportePrima, saldoFin, cuota } = calcularPlanPago(
+        monto,
+        plazo,
+        usarIndem,
+        usarPrima
+      );
+
+      btn.disabled = true;
+      setMsg(msg, '⏳ Enviando solicitud...', 'var(--aqua)');
+
+      try {
+        const res = await fetch(WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          // AJUSTAR: confirma el nombre de `action` y si tu Apps Script espera `autoriza` o `autorizacion`
+          body: JSON.stringify({
+            action: 'enviar',
+            nombre: empleadoActual.nombre,
+            cedula: empleadoActual.cedula,
+            area: empleadoActual.area,
+            salario: empleadoActual.salario,
+            antiguedadAnios: empleadoActual.antiguedadAnios,
+            monto: redondear2(monto),
+            plazo,
+            cuota,
+            motivo,
+            autoriza,
+            prima: calculos.prima,
+            indemTotal: calculos.indemTotal,
+            indemRet: calculos.indemRet,
+            indemDisp: calculos.indemDisp,
+            usarIndem,
+            usarPrima,
+            aporteIndem,
+            aportePrima,
+            saldoFin
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error('Respuesta no válida del servidor (' + res.status + ')');
+        }
+
+        const data = await res.json();
+        if (!data.ok) {
+          setMsg(msg, '❌ ' + (data.error || 'No se pudo enviar la solicitud'), '#ff6060');
+          return;
+        }
+
+        setMsg(msg, '');
+        mostrar('stepDone');
+      } catch (err) {
+        setMsg(msg, '⚠️ Error: ' + err.message, '#ff6060');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ================== REINICIAR ==================
+    function resetFlow() {
+      empleadoActual = null;
+      calculos = { prima: 0, indemTotal: 0, indemRet: 0, indemDisp: 0, esGerente: false };
+
+      document.getElementById('nombreInput').value = '';
+      document.getElementById('cedulaInput').value = '';
+      document.getElementById('montoInput').value = '';
+      document.getElementById('plazoSelect').value = '24';
+      document.getElementById('motivoInput').value = '';
+      document.getElementById('autorizaCheck').checked = false;
+      document.getElementById('usarIndemCheck').checked = false;
+      document.getElementById('usarPrimaCheck').checked = false;
+
+      setMsg(document.getElementById('verifyMsg'), '');
+      setMsg(document.getElementById('formMsg'), '');
       document.getElementById('bloqueoGerente').classList.add('hidden');
       document.getElementById('btnContinuar').disabled = false;
-      document.getElementById('btnContinuar').classList.remove('opacity-50');
-      nota.textContent = 'La indemnización retenida corresponde a 1 año obligatorio que la empresa conserva.';
+
+      mostrar('stepVerify');
     }
-
-    msg.textContent = '';
-    show('stepInfo');
-  } catch (err) {
-    msg.textContent = '⚠️ Error: ' + err.message;
-    msg.style.color = '#FF6060';
-  }
-}
-
-// ================= CONTINUAR =================
-function goToForm() {
-  if (calculos.esGerente) return;
-  show('stepForm');
-  recalcular();
-}
-
-// ================= RECALCULAR =================
-function recalcular() {
-  const monto = parseFloat(document.getElementById('montoInput').value) || 0;
-  const plazo = parseInt(document.getElementById('plazoSelect').value) || 24;
-
-  const usarIndem = document.getElementById('usarIndemCheck').checked;
-  const usarPrima = document.getElementById('usarPrimaCheck').checked;
-
-  const aporteIndem = usarIndem ? calculos.indemDisp : 0;
-  const aportePrima = usarPrima ? calculos.prima : 0;
-  const saldoFin = Math.max(0, monto - aporteIndem - aportePrima);
-  const cuota = plazo > 0 ? saldoFin / plazo : 0;
-
-  document.getElementById('aporteIndem').textContent = aporteIndem.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('aportePrima').textContent = aportePrima.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('saldoFin').textContent = saldoFin.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('cuotaEstimada').textContent = 'C$ ' + cuota.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-document.addEventListener('input', e => {
-  if (['montoInput','plazoSelect','usarIndemCheck','usarPrimaCheck'].includes(e.target.id)) recalcular();
-});
-document.addEventListener('change', e => {
-  if (['montoInput','plazoSelect','usarIndemCheck','usarPrimaCheck'].includes(e.target.id)) recalcular();
-});
-
-// ================= ENVIAR =================
-async function enviarSolicitud() {
-  const msg = document.getElementById('formMsg');
-  const monto = parseFloat(document.getElementById('montoInput').value);
-  const plazo = parseInt(document.getElementById('plazoSelect').value);
-  const motivo = document.getElementById('motivoInput').value.trim();
-  const autoriza = document.getElementById('autorizaCheck').checked;
-
-  const usarIndem = document.getElementById('usarIndemCheck').checked;
-  const usarPrima = document.getElementById('usarPrimaCheck').checked;
-
-  const aporteIndem = usarIndem ? calculos.indemDisp : 0;
-  const aportePrima = usarPrima ? calculos.prima : 0;
-  const saldoFin = Math.max(0, monto - aporteIndem - aportePrima);
-  const cuota = plazo > 0 ? saldoFin / plazo : 0;
-
-  if (!monto || monto <= 0) { msg.textContent = '⚠️ Ingresa un monto válido'; return; }
-  if (!autoriza) { msg.textContent = '⚠️ Debes autorizar el descuento por nómina'; return; }
-
-  msg.textContent = '⏳ Enviando...';
-
-  try {
-    const res = await fetch(WEBAPP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({
-        action: 'solicitud',
-        cedula: empleadoActual.cedula,
-        codigo: empleadoActual.codigo,
-        nombre: empleadoActual.nombre,
-        area: empleadoActual.area,
-        salario: empleadoActual.salario,
-        antiguedadAnios: empleadoActual.antiguedadAnios,
-        monto, plazo,
-        cuota,
-        motivo,
-        autoriza,
-        // nuevos campos de cálculo
-        prima: calculos.prima,
-        indemTotal: calculos.indemTotal,
-        indemRet: calculos.indemRet,
-        indemDisp: calculos.indemDisp,
-        usarIndem,
-        usarPrima,
-        aporteIndem,
-        aportePrima,
-        saldoFin
-      })
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'No se pudo enviar');
-    show('stepDone');
-  } catch (err) {
-    msg.textContent = '⚠️ ' + err.message;
-  }
-}
-
-// ================= RESET =================
-function resetFlow() {
-  empleadoActual = null;
-  calculos = { prima:0, indemTotal:0, indemRet:0, indemDisp:0, esGerente:false };
-  document.getElementById('nombreInput').value = '';
-  document.getElementById('cedulaInput').value = '';
-  document.getElementById('montoInput').value = '';
-  document.getElementById('plazoSelect').value = '24';
-  document.getElementById('motivoInput').value = '';
-  document.getElementById('autorizaCheck').checked = false;
-  document.getElementById('usarIndemCheck').checked = false;
-  document.getElementById('usarPrimaCheck').checked = false;
-  document.getElementById('verifyMsg').textContent = '';
-  document.getElementById('formMsg').textContent = '';
-  document.getElementById('bloqueoGerente').classList.add('hidden');
-  document.getElementById('btnContinuar').disabled = false;
-  document.getElementById('btnContinuar').classList.remove('opacity-50');
-  show('stepVerify');
-}
-</script>
+  </script>
 </body>
 </html>
