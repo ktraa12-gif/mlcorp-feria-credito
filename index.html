@@ -10,12 +10,54 @@
     --bg:#0A0C0E; --card:#111418; --subtle:#171B20; --border:#22272E;
     --text:#F4F6F8; --muted:#8B95A2; --aqua:#00E5D1; --aqua-on:#0A0C0E;
     --brand-color:#FFFFFF;
+
+    /* Estados (modo noche) */
+    --green-border:#00E5D1;
+    --green-bg: rgba(0,229,209,.10);
+    --green-bg-selected: rgba(0,229,209,.18);
+    --green-text:#00E5D1;
+    --green-badge-bg: rgba(0,229,209,.15);
+    --green-badge-border: rgba(0,229,209,.45);
+
+    --red-border:#FF6060;
+    --red-bg: rgba(255,96,96,.10);
+    --red-bg-selected: rgba(255,96,96,.18);
+    --red-text:#FF6060;
+    --red-badge-bg: rgba(255,96,96,.15);
+    --red-badge-border: rgba(255,96,96,.45);
+
+    --blocked-border:#FFA500;
+    --blocked-text:#FFA500;
+    --blocked-badge-bg: rgba(255,150,0,.15);
+    --blocked-badge-border: rgba(255,150,0,.45);
   }
+
   html.light {
     --bg:#ECEAE4; --card:#F6F5F1; --subtle:#E3E0D8; --border:#D5D1C7;
     --text:#1E242B; --muted:#55606E; --aqua:#008B7E; --aqua-on:#F6F5F1;
     --brand-color:#000000;
+
+    /* Estados (modo día — verde/rojo oscuros para contraste) */
+    --green-border:#00695C;
+    --green-bg: rgba(0,105,92,.08);
+    --green-bg-selected: rgba(0,105,92,.16);
+    --green-text:#00695C;
+    --green-badge-bg: rgba(0,105,92,.12);
+    --green-badge-border: rgba(0,105,92,.45);
+
+    --red-border:#B71C1C;
+    --red-bg: rgba(183,28,28,.08);
+    --red-bg-selected: rgba(183,28,28,.16);
+    --red-text:#B71C1C;
+    --red-badge-bg: rgba(183,28,28,.12);
+    --red-badge-border: rgba(183,28,28,.45);
+
+    --blocked-border:#B26A00;
+    --blocked-text:#B26A00;
+    --blocked-badge-bg: rgba(178,106,0,.12);
+    --blocked-badge-border: rgba(178,106,0,.45);
   }
+
   body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); transition:.25s; }
   .brand-logo { color: var(--brand-color); transition: color .25s; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:1rem; }
@@ -29,6 +71,8 @@
   .btn-ghost:hover { border-color:var(--aqua); }
   .hidden { display:none !important; }
   .pill-danger { background: rgba(255,80,80,.12); border:1px solid rgba(255,80,80,.35); color:#FF6060; padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
+  html.light .pill-danger { color:#B71C1C; border-color: rgba(183,28,28,.45); }
+
   .radio-opt {
     display:flex; align-items:center; gap:.5rem; padding:.65rem .85rem;
     border-radius:.75rem; border:1px solid var(--border); background:var(--subtle);
@@ -36,21 +80,28 @@
   }
   .radio-opt input { accent-color: var(--aqua); }
   .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
+  html.light .radio-opt.active { background: rgba(0,139,126,.10); }
 
+  /* Tarjetas de motos */
   .moto-card {
     border-radius: .9rem; padding: 1rem; cursor: pointer;
     transition: all .2s; border: 2px solid var(--border); background: var(--subtle);
   }
   .moto-card:hover { transform: translateY(-2px); }
   .moto-card.selected { box-shadow: 0 0 0 3px rgba(0,229,209,.25); }
-  .moto-card.green { border-color: #00E5D1; }
-  .moto-card.green.selected { background: rgba(0,229,209,.10); }
-  .moto-card.red { border-color: #FF6060; }
-  .moto-card.red.selected { background: rgba(255,96,96,.10); }
-  .moto-card.blocked { border-color: #FF6060; opacity: .85; }
-  .badge-green { background: rgba(0,229,209,.15); color: #00E5D1; border: 1px solid rgba(0,229,209,.4); }
-  .badge-red { background: rgba(255,96,96,.15); color: #FF6060; border: 1px solid rgba(255,96,96,.4); }
-  .badge-blocked { background: rgba(255,150,0,.15); color: #FFA500; border: 1px solid rgba(255,150,0,.4); }
+
+  .moto-card.green   { border-color: var(--green-border); background: var(--green-bg); }
+  .moto-card.green.selected   { background: var(--green-bg-selected); }
+
+  .moto-card.red     { border-color: var(--red-border); background: var(--red-bg); }
+  .moto-card.red.selected     { background: var(--red-bg-selected); }
+
+  .moto-card.blocked { border-color: var(--blocked-border); opacity: .90; }
+
+  .badge-green   { background: var(--green-badge-bg); color: var(--green-text); border: 1px solid var(--green-badge-border); }
+  .badge-red     { background: var(--red-badge-bg);   color: var(--red-text);   border: 1px solid var(--red-badge-border); }
+  .badge-blocked { background: var(--blocked-badge-bg); color: var(--blocked-text); border: 1px solid var(--blocked-badge-border); }
+
   .price-tag {
     display: inline-block; padding: .2rem .55rem; border-radius: .4rem;
     font-size: .75rem; font-weight: 800; color: #C4161C; background: white;
@@ -133,14 +184,12 @@
 
     <input type="hidden" id="motoSelect" value="" />
 
-    <!-- Catálogo PDF embebido -->
     <div class="space-y-2">
       <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--aqua)">Catálogo completo MTX</div>
       <div class="subtle-card p-2" style="height: 520px;">
         <iframe src="catalogo.pdf" class="w-full h-full rounded-lg" style="border:none;"></iframe>
       </div>
-      <a href="catalogo.pdf" target="_blank"
-         class="inline-block text-xs font-semibold" style="color:var(--aqua)">
+      <a href="catalogo.pdf" target="_blank" class="inline-block text-xs font-semibold" style="color:var(--aqua)">
         📄 Abrir catálogo en nueva pestaña
       </a>
     </div>
@@ -186,7 +235,7 @@
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
 const MENSAJE_GH = 'Consulta con el Área de Gestión Humana.';
 
-// ================= CATÁLOGO DE MOTOS =================
+// ================= CATÁLOGO =================
 const MOTOS = [
   { id: 'way150',    nombre: 'WAY 150',   precio: 43949.16 },
   { id: 'rush150',   nombre: 'RUSH 150',  precio: 54936.45 },
@@ -221,7 +270,7 @@ async function buscarEmpleado() {
   const cedula = document.getElementById('cedulaInput').value.trim();
   const msg = document.getElementById('verifyMsg');
 
-  if (!cedula) { msg.textContent = '⚠️ Escribe tu número de cédula'; msg.style.color = '#FF6060'; return; }
+  if (!cedula) { msg.textContent = '⚠️ Escribe tu número de cédula'; msg.style.color = '#B71C1C'; return; }
 
   msg.textContent = '⏳ Buscando...';
   msg.style.color = 'var(--aqua)';
@@ -236,7 +285,7 @@ async function buscarEmpleado() {
 
     if (!data.ok) {
       msg.textContent = '❌ ' + (data.error || MENSAJE_GH);
-      msg.style.color = '#FF6060';
+      msg.style.color = '#B71C1C';
       return;
     }
 
@@ -265,7 +314,7 @@ async function buscarEmpleado() {
     show('stepInfo');
   } catch (err) {
     msg.textContent = '⚠️ ' + MENSAJE_GH;
-    msg.style.color = '#FF6060';
+    msg.style.color = '#B71C1C';
     console.error(err);
   }
 }
@@ -310,7 +359,7 @@ function renderMotos() {
         <div class="badge-red text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
           ⚠️ Requiere prima
         </div>
-        <div class="text-[12px] mt-2 font-bold" style="color:#FF6060">
+        <div class="text-[12px] mt-2 font-bold" style="color:var(--red-text)">
           Prima requerida: C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})}
         </div>
         <div class="text-[11px] mt-1" style="color:var(--muted)">
@@ -323,7 +372,7 @@ function renderMotos() {
         <div class="badge-blocked text-[11px] font-bold px-2 py-1 rounded-lg inline-block mt-1">
           🚫 Consultar Gestión Humana
         </div>
-        <div class="text-[11px] mt-2" style="color:#FFA500">
+        <div class="text-[11px] mt-2" style="color:var(--blocked-text)">
           La prima requerida (C$ ${primaNecesaria.toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2})})
           supera el 20% del valor de la moto. <b>${MENSAJE_GH}</b>
         </div>
@@ -356,7 +405,7 @@ function renderMotos() {
   });
 }
 
-// ================= RADIO VISUAL =================
+// ================= RADIO =================
 document.addEventListener('change', e => {
   if (e.target.name === 'interes') {
     document.getElementById('optInteresSi').classList.toggle('active', e.target.value === 'Sí');
