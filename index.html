@@ -186,18 +186,30 @@ async function buscarEmpleado() {
       return;
     }
 
-    empleadoActual = data.empleado;
+    const emp = data.empleado;
 
-    document.getElementById('infoNombre').textContent = empleadoActual.nombre;
-    document.getElementById('infoCedula').textContent = empleadoActual.cedula;
-    document.getElementById('infoCargo').textContent = empleadoActual.cargo;
-    document.getElementById('infoIngreso').textContent = empleadoActual.fechaIngreso;
-    document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios;
+    // 🔧 Cálculo local por si el servidor no trae los campos calculados
+    const salario = Number(emp.salario) || 0;
+    const fechaIngreso = parseFechaFlexible(emp.fechaIngreso);
+    const antiguedad = emp.antiguedadAnios || calcularAntiguedadHastaCorte(fechaIngreso);
+    const indemTotal = emp.indemTotal || calcularIndemnizacionArt45(salario, antiguedad);
+    const cuota = emp.cuota || (indemTotal / 18);
 
-    document.getElementById('calcIndem').textContent = Number(empleadoActual.indemTotal).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-    document.getElementById('calcCuota').textContent = Number(empleadoActual.cuota).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+    empleadoActual = emp;
+    empleadoActual.antiguedadAnios = antiguedad;
+    empleadoActual.indemTotal = indemTotal;
+    empleadoActual.cuota = cuota;
 
-    if (empleadoActual.esGerente || /gerente/i.test(empleadoActual.cargo || '')) {
+    document.getElementById('infoNombre').textContent = emp.nombre;
+    document.getElementById('infoCedula').textContent = emp.cedula;
+    document.getElementById('infoCargo').textContent = emp.cargo;
+    document.getElementById('infoIngreso').textContent = emp.fechaIngreso;
+    document.getElementById('infoAntiguedad').textContent = antiguedad;
+
+    document.getElementById('calcIndem').textContent = Number(indemTotal).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+    document.getElementById('calcCuota').textContent = Number(cuota).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    if (emp.esGerente || /gerente/i.test(emp.cargo || '')) {
       document.getElementById('bloqueoGerente').classList.remove('hidden');
       document.getElementById('btnContinuar').disabled = true;
       document.getElementById('btnContinuar').classList.add('opacity-50');
@@ -213,6 +225,64 @@ async function buscarEmpleado() {
     msg.textContent = '⚠️ Error: ' + err.message;
     msg.style.color = '#FF6060';
   }
+}
+
+// ================= UTILIDADES DE CÁLCULO (fallback) =================
+function parseFechaFlexible(str) {
+  if (!str) return null;
+  str = String(str).trim();
+  if (str.includes('/')) {
+    const [d, m, y] = str.split('/').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  if (str.includes('-')) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  const d = new Date(str);
+  return isNaN(d) ? null : d;
+}
+
+function calcularAntiguedadHastaCorte(fechaInicio) {
+  if (!fechaInicio) return 0;
+  const fin = new Date(2026, 11, 15);
+  if (fechaInicio > fin) return 0;
+
+  let anios = fin.getFullYear() - fechaInicio.getFullYear();
+  let meses = fin.getMonth() - fechaInicio.getMonth();
+  let dias  = fin.getDate() - fechaInicio.getDate();
+
+  if (dias < 0) {
+    meses--;
+    const diasMesAnterior = new Date(fin.getFullYear(), fin.getMonth(), 0).getDate();
+    dias += diasMesAnterior;
+  }
+  if (meses < 0) {
+    anios--;
+    meses += 12;
+  }
+  const total = anios + (meses / 12) + (dias / 365);
+  return Math.max(0, Math.round(total * 100) / 100);
+}
+
+function calcularIndemnizacionArt45(salario, antiguedadAnios) {
+  if (!salario || !antiguedadAnios) return 0;
+  const salarioDiario = salario / 30;
+
+  let total = 0;
+
+  const aniosBase = Math.min(3, Math.floor(antiguedadAnios));
+  total += aniosBase * salario;
+
+  if (antiguedadAnios > 3) {
+    const extra = antiguedadAnios - 3;
+    total += extra * 20 * salarioDiario;
+  }
+
+  const tope = 5 * salario;
+  if (total > tope) total = tope;
+
+  return Math.round(total * 100) / 100;
 }
 
 // ================= CONTINUAR =================
