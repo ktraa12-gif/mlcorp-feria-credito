@@ -9,12 +9,15 @@
   :root {
     --bg:#0A0C0E; --card:#111418; --subtle:#171B20; --border:#22272E;
     --text:#F4F6F8; --muted:#8B95A2; --aqua:#00E5D1; --aqua-on:#0A0C0E;
+    --brand-color:#FFFFFF;
   }
   html.light {
     --bg:#ECEAE4; --card:#F6F5F1; --subtle:#E3E0D8; --border:#D5D1C7;
     --text:#1E242B; --muted:#55606E; --aqua:#008B7E; --aqua-on:#F6F5F1;
+    --brand-color:#000000;
   }
   body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); transition:.25s; }
+  .brand-logo { color: var(--brand-color); transition: color .25s; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:1rem; }
   .subtle-card { background:var(--subtle); border:1px solid var(--border); border-radius:.75rem; }
   .input-base { width:100%; padding:.65rem .85rem; border-radius:.75rem;
@@ -26,6 +29,13 @@
   .btn-ghost:hover { border-color:var(--aqua); }
   .hidden { display:none !important; }
   .pill-danger { background: rgba(255,80,80,.12); border:1px solid rgba(255,80,80,.35); color:#FF6060; padding:.2rem .6rem; border-radius:.5rem; font-size:11px; font-weight:700; }
+  .radio-opt {
+    display:flex; align-items:center; gap:.5rem; padding:.65rem .85rem;
+    border-radius:.75rem; border:1px solid var(--border); background:var(--subtle);
+    cursor:pointer; font-size:.875rem; transition:.2s;
+  }
+  .radio-opt input { accent-color: var(--aqua); }
+  .radio-opt.active { border-color: var(--aqua); background: rgba(0,229,209,.08); }
 </style>
 </head>
 <body class="min-h-screen p-6">
@@ -33,13 +43,14 @@
 
   <div class="flex items-start justify-between gap-3">
     <div>
-      <div class="text-xs font-bold tracking-widest" style="color:var(--aqua)">ML CORP.</div>
+      <div class="text-xs font-bold tracking-widest brand-logo">ML CORP.</div>
       <h1 class="text-2xl font-bold mt-1">Feria de Crédito para Motocicletas</h1>
       <p class="text-sm" style="color:var(--muted)">Ingresa tu cédula para conocer tu monto disponible y tu cuota mensual.</p>
     </div>
     <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs">🌙 Noche</button>
   </div>
 
+  <!-- PASO 1 -->
   <div id="stepVerify" class="card p-5 space-y-4">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">1. Ingresa tu cédula</h2>
     <div>
@@ -51,6 +62,7 @@
     <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
   </div>
 
+  <!-- PASO 2 -->
   <div id="stepInfo" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">2. Datos encontrados</h2>
 
@@ -90,6 +102,7 @@
     </div>
   </div>
 
+  <!-- PASO 3 -->
   <div id="stepCatalog" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Catálogo de motocicletas</h2>
     <p class="text-xs" style="color:var(--muted)">Revisa el catálogo para elegir el modelo que te interesa.</p>
@@ -105,6 +118,10 @@
         <option>WAY 150 (Trail - Doble propósito)</option>
         <option>RUSH 150 (Street - Naked)</option>
         <option>ASPEN 200 (Enduro - Doble propósito)</option>
+        <option>MTX 150 (Urbana)</option>
+        <option>MTX 200 (Doble propósito)</option>
+        <option>MTX 250 (Deportiva)</option>
+        <option>Otro modelo del catálogo</option>
       </select>
     </div>
 
@@ -113,22 +130,33 @@
       <input id="motivoInput" class="input-base mt-1" placeholder="Ej. Transporte diario al trabajo" />
     </div>
 
-    <label class="flex items-center gap-2 text-sm">
-      <input id="autorizaCheck" type="checkbox" class="w-4 h-4" />
-      Autorizo descuento por nómina.
-    </label>
+    <!-- INTERÉS EN LA CONSULTA -->
+    <div class="space-y-2">
+      <label class="label-base">¿Estás interesado en la consulta?</label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <label class="radio-opt" id="optInteresSi">
+          <input type="radio" name="interes" value="Sí" />
+          <span>Sí, estoy interesado</span>
+        </label>
+        <label class="radio-opt" id="optInteresNo">
+          <input type="radio" name="interes" value="No" />
+          <span>No estoy interesado</span>
+        </label>
+      </div>
+    </div>
 
     <div class="flex gap-2">
       <button onclick="resetFlow()" class="btn-ghost">⬅ Cancelar</button>
-      <button onclick="enviarSolicitud()" class="btn-aqua flex-1">📤 Enviar solicitud</button>
+      <button onclick="enviarSolicitud()" class="btn-aqua flex-1">📤 Enviar respuesta</button>
     </div>
     <div id="formMsg" class="text-xs font-semibold" style="color:var(--aqua)"></div>
   </div>
 
+  <!-- PASO 4 -->
   <div id="stepDone" class="card p-6 space-y-3 hidden text-center">
     <div class="text-4xl">✅</div>
-    <h2 class="text-lg font-bold">¡Solicitud enviada!</h2>
-    <p class="text-sm" style="color:var(--muted)">Tu solicitud fue registrada. Un asesor te contactará pronto.</p>
+    <h2 class="text-lg font-bold">¡Respuesta registrada!</h2>
+    <p class="text-sm" style="color:var(--muted)">Gracias por tu tiempo. Un asesor te contactará si estás interesado.</p>
     <button onclick="resetFlow()" class="btn-ghost">Hacer otra consulta</button>
   </div>
 
@@ -137,6 +165,7 @@
 <script>
 // ================= CONFIG =================
 const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxOs3Rd9ngU0nP0nOS-xt0P567hyCCUP6RIbvO7UdWDv00BAbojo10RqnEulYjqG3cPzw/exec';
+const MENSAJE_GH = 'Consulta con el Área de Gestión Humana.';
 
 // ================= TEMA =================
 function applyTheme(mode) {
@@ -177,7 +206,7 @@ async function buscarEmpleado() {
     const data = await res.json();
 
     if (!data.ok) {
-      msg.textContent = '❌ ' + (data.error || 'No se encontró');
+      msg.textContent = '❌ ' + (data.error || MENSAJE_GH);
       msg.style.color = '#FF6060';
       return;
     }
@@ -206,8 +235,9 @@ async function buscarEmpleado() {
     msg.textContent = '';
     show('stepInfo');
   } catch (err) {
-    msg.textContent = '⚠️ Error: ' + err.message;
+    msg.textContent = '⚠️ ' + MENSAJE_GH;
     msg.style.color = '#FF6060';
+    console.error(err);
   }
 }
 
@@ -217,14 +247,28 @@ function goToCatalog() {
   show('stepCatalog');
 }
 
+// ================= RADIO VISUAL =================
+document.addEventListener('change', e => {
+  if (e.target.name === 'interes') {
+    document.getElementById('optInteresSi').classList.toggle('active', e.target.value === 'Sí');
+    document.getElementById('optInteresNo').classList.toggle('active', e.target.value === 'No');
+  }
+});
+
 // ================= ENVIAR =================
 async function enviarSolicitud() {
   const msg = document.getElementById('formMsg');
   const moto = document.getElementById('motoSelect').value;
   const motivo = document.getElementById('motivoInput').value.trim();
-  const autoriza = document.getElementById('autorizaCheck').checked;
+  const interesSeleccionado = document.querySelector('input[name="interes"]:checked');
 
-  if (!autoriza) { msg.textContent = '⚠️ Debes autorizar el descuento por nómina'; return; }
+  if (!interesSeleccionado) {
+    msg.textContent = '⚠️ Indica si estás interesado en la consulta';
+    return;
+  }
+
+  const interes = interesSeleccionado.value; // "Sí" o "No"
+  const autoriza = interes === 'Sí'; // solo si dice SÍ autoriza descuento
 
   msg.textContent = '⏳ Enviando...';
 
@@ -243,14 +287,16 @@ async function enviarSolicitud() {
         cuota: empleadoActual.cuota,
         moto,
         motivo,
+        interes,
         autoriza
       })
     });
     const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'No se pudo enviar');
+    if (!data.ok) throw new Error(data.error || MENSAJE_GH);
     show('stepDone');
   } catch (err) {
-    msg.textContent = '⚠️ ' + err.message;
+    msg.textContent = '⚠️ ' + MENSAJE_GH;
+    console.error(err);
   }
 }
 
@@ -260,7 +306,9 @@ function resetFlow() {
   document.getElementById('cedulaInput').value = '';
   document.getElementById('motoSelect').value = '';
   document.getElementById('motivoInput').value = '';
-  document.getElementById('autorizaCheck').checked = false;
+  document.querySelectorAll('input[name="interes"]').forEach(r => r.checked = false);
+  document.getElementById('optInteresSi').classList.remove('active');
+  document.getElementById('optInteresNo').classList.remove('active');
   document.getElementById('verifyMsg').textContent = '';
   document.getElementById('formMsg').textContent = '';
   document.getElementById('bloqueoGerente').classList.add('hidden');
