@@ -40,7 +40,7 @@
     <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost text-xs">🌙 Noche</button>
   </div>
 
-  <!-- PASO 1: CÉDULA -->
+  <!-- PASO 1 -->
   <div id="stepVerify" class="card p-5 space-y-4">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">1. Ingresa tu cédula</h2>
     <div>
@@ -52,7 +52,7 @@
     <div id="verifyMsg" class="text-sm font-semibold mt-1"></div>
   </div>
 
-  <!-- PASO 2: INFO -->
+  <!-- PASO 2 -->
   <div id="stepInfo" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">2. Datos encontrados</h2>
 
@@ -92,7 +92,7 @@
     </div>
   </div>
 
-  <!-- PASO 3: CATÁLOGO -->
+  <!-- PASO 3 -->
   <div id="stepCatalog" class="card p-5 space-y-4 hidden">
     <h2 class="text-sm font-bold" style="color:var(--aqua)">3. Catálogo de motocicletas</h2>
     <p class="text-xs" style="color:var(--muted)">Revisa el catálogo para elegir el modelo que te interesa.</p>
@@ -128,7 +128,7 @@
     <div id="formMsg" class="text-xs font-semibold" style="color:var(--aqua)"></div>
   </div>
 
-  <!-- PASO 4: DONE -->
+  <!-- PASO 4 -->
   <div id="stepDone" class="card p-6 space-y-3 hidden text-center">
     <div class="text-4xl">✅</div>
     <h2 class="text-lg font-bold">¡Solicitud enviada!</h2>
@@ -155,24 +155,11 @@ function toggleTheme() { applyTheme(document.documentElement.classList.contains(
 
 // ================= ESTADO =================
 let empleadoActual = null;
-let calculos = { indemTotal: 0, cuota: 0 };
 
 function show(id) {
   ['stepVerify','stepInfo','stepCatalog','stepDone'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
-}
-
-// ================= CÁLCULOS =================
-function calcularBeneficios(emp) {
-  const salario = Number(emp.salario) || 0;
-  const anios = Number(emp.antiguedadAnios) || 0;
-  const esGerente = !!emp.esGerente || /gerente/i.test(String(emp.cargo || ''));
-
-  const indemTotal = salario * anios;
-  const cuota = indemTotal / 18;
-
-  return { indemTotal, cuota, esGerente };
 }
 
 // ================= BUSCAR =================
@@ -207,12 +194,10 @@ async function buscarEmpleado() {
     document.getElementById('infoIngreso').textContent = empleadoActual.fechaIngreso;
     document.getElementById('infoAntiguedad').textContent = empleadoActual.antiguedadAnios;
 
-    calculos = calcularBeneficios(empleadoActual);
+    document.getElementById('calcIndem').textContent = Number(empleadoActual.indemTotal).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
+    document.getElementById('calcCuota').textContent = Number(empleadoActual.cuota).toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
 
-    document.getElementById('calcIndem').textContent = calculos.indemTotal.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-    document.getElementById('calcCuota').textContent = calculos.cuota.toLocaleString('es-NI', {minimumFractionDigits:2, maximumFractionDigits:2});
-
-    if (calculos.esGerente) {
+    if (empleadoActual.esGerente || /gerente/i.test(empleadoActual.cargo || '')) {
       document.getElementById('bloqueoGerente').classList.remove('hidden');
       document.getElementById('btnContinuar').disabled = true;
       document.getElementById('btnContinuar').classList.add('opacity-50');
@@ -232,7 +217,7 @@ async function buscarEmpleado() {
 
 // ================= CONTINUAR =================
 function goToCatalog() {
-  if (calculos.esGerente) return;
+  if (empleadoActual?.esGerente || /gerente/i.test(empleadoActual?.cargo || '')) return;
   show('stepCatalog');
 }
 
@@ -258,10 +243,9 @@ async function enviarSolicitud() {
         cargo: empleadoActual.cargo,
         salario: empleadoActual.salario,
         antiguedadAnios: empleadoActual.antiguedadAnios,
-        indemTotal: calculos.indemTotal,
-        cuota: calculos.cuota,
+        indemTotal: empleadoActual.indemTotal,
+        cuota: empleadoActual.cuota,
         moto,
-        modelo: moto,
         motivo,
         autoriza
       })
@@ -277,7 +261,6 @@ async function enviarSolicitud() {
 // ================= RESET =================
 function resetFlow() {
   empleadoActual = null;
-  calculos = { indemTotal: 0, cuota: 0 };
   document.getElementById('cedulaInput').value = '';
   document.getElementById('motoSelect').value = '';
   document.getElementById('motivoInput').value = '';
